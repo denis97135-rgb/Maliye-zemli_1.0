@@ -605,6 +605,7 @@ body.rbg .stick { background: color-mix(in srgb, var(--bg) 55%, transparent); -w
   <div class="sheet">
     <div class="xrow"><h2>Настройки</h2><button class="btn sm" id="sett-close" type="button">Закрыть</button></div>
     <div class="races">
+      <button class="race" type="button" id="s-lang"></button>
       <button class="race" type="button" id="s-snd"></button>
       <button class="race" type="button" id="s-mus"></button>
       <button class="race" type="button" id="s-hnt"></button>
@@ -803,6 +804,151 @@ body.rbg .stick { background: color-mix(in srgb, var(--bg) 55%, transparent); -w
 
 <script>
 /*LOGIC_START*/
+/* ----- i18n: strings are keyed by their Russian text; T() looks them up in I18N[LANG] and fills {0}, {1}…; PL() picks the plural form ----- */
+var LANG = 'ru';
+var LANG_AUTO = false; /* until the whole game is translated the phone language is not applied: English only from the settings */
+var I18N = { en: {} };
+function T(s) {
+  var d = LANG !== 'ru' && I18N[LANG], r = d && Object.prototype.hasOwnProperty.call(d, s) ? d[s] : s;
+  if (arguments.length > 1) { var a = arguments; r = r.replace(/\{(\d)\}/g, function (m, i) { var v = a[+i + 1]; return v == null ? '' : v; }); }
+  return r;
+}
+/* PL(5, 'воин|воина|воинов', 'warrior|warriors') → 'воинов' / 'warriors' */
+function PL(n, ru, en) {
+  n = Math.abs(Math.floor(n));
+  if (LANG === 'en') { var e = en.split('|'); return n === 1 ? e[0] : e[1] || e[0]; }
+  var f = ru.split('|'), a = n % 10, b = n % 100;
+  return a === 1 && b !== 11 ? f[0] : a >= 2 && a <= 4 && (b < 12 || b > 14) ? f[1] : f[2] || f[1];
+}
+function langDetect() {
+  var l = '';
+  try { l = String((navigator.languages && navigator.languages[0]) || navigator.language || ''); } catch (e) {}
+  return /^(ru|be|kk|ky|uz|tg)\b/i.test(l) ? 'ru' : 'en';
+}
+/*I18N_EN_START*/
+I18N.en = {
+  /* common */
+  'Малые земли': 'Small Lands',
+  'Закрыть': 'Close',
+  'В меню': 'Menu',
+  'Отмена': 'Cancel',
+  'Люди': 'Humans', 'Орки': 'Orcs', 'Эльфы': 'Elves', 'Дракониды': 'Draconids',
+  'Богатая торговля и крепкие стены.': 'Rich trade and sturdy walls.',
+  'Напор и добыча с боя.': 'Pressure and plunder.',
+  'Лучники и лес. Герой лечит армию.': 'Archers and forest. The hero heals the army.',
+  'Железо и всадники на виверне.': 'Iron and wyvern riders.',
+  /* main menu */
+  'Стратегия на пять на пять клеток: стройте, набирайте воинов и отбивайтесь от полководцев.': 'A strategy game on a five-by-five map: build, raise troops and fight off the warlords.',
+  'Продолжить сохранённую партию': 'Continue saved game',
+  'Впервые в Малых землях?': 'New to the Small Lands?',
+  'Пройдите первую миссию кампании, «Первые шаги»: за несколько минут она покажет все механики — хозяйство, крепость, героя, кузницу, владения и бой с боссом.': 'Play the first campaign mission, “First Steps”: in a few minutes it shows every mechanic — economy, keep, hero, forge, holdings and a boss fight.',
+  'Обучение': 'Tutorial',
+  'Не показывать': 'Don’t show again',
+  'Установить приложение': 'Install the app',
+  'Игра откроется со значка на весь экран и будет работать без интернета.': 'The game will open full screen from an icon and work offline.',
+  'Установить': 'Install',
+  'Не сейчас': 'Not now',
+  'Нажмите «Поделиться» внизу Safari, затем «На экран „Домой“».': 'Tap “Share” at the bottom of Safari, then “Add to Home Screen”.',
+  'Кампания': 'Campaign',
+  '10 миссий: обучение, путь к Цитадели и поход за Копьём.': '10 missions: the tutorial, the road to the Citadel and the quest for the Spear.',
+  '10 миссий: начните с короткого обучения.': '10 missions: start with a short tutorial.',
+  'Пройдено {0} из {1}. Продолжить путь к Цитадели.': '{0} of {1} completed. Continue the road to the Citadel.',
+  'Быстрая игра': 'Quick game',
+  'Против ботов: цель, число игроков, раса и сложность на ваш выбор.': 'Against bots: choose the goal, number of players, race and difficulty.',
+  'Игра с другом': 'Play with a friend',
+  '1 × 1 по ссылке, без регистрации.': '1 × 1 via a link, no sign-up.',
+  'Награды': 'Awards',
+  'Настройки': 'Settings',
+  'Отзыв': 'Feedback',
+  'Что нового': 'What’s new',
+  'Что нового · есть обновления': 'What’s new · updates',
+  /* settings */
+  'Язык / Language: русский': 'Language / Язык: English',
+  'Русский или английский. Нажмите, чтобы переключить.': 'English or Russian. Tap to switch.',
+  'Звук: включён': 'Sound: on', 'Звук: выключен': 'Sound: off',
+  'Сигналы тревоги и звуки боя.': 'Alarms and battle sounds.',
+  'Музыка: включена': 'Music: on', 'Музыка: выключена': 'Music: off',
+  'Тихий фон во время партии, у каждой расы свой.': 'Quiet background music during a game, different for each race.',
+  'Подсказки: включены': 'Hints: on', 'Подсказки: выключены': 'Hints: off',
+  'Совет над картой о следующем шаге.': 'A tip above the map about what to do next.',
+  'Тема: тёмная': 'Theme: dark', 'Тема: светлая': 'Theme: light',
+  'Нажмите, чтобы переключить.': 'Tap to switch.',
+  'Во весь экран': 'Full screen',
+  'Убирает адресную строку браузера.': 'Hides the browser address bar.',
+  'Анонимная статистика: включена': 'Anonymous statistics: on', 'Анонимная статистика: выключена': 'Anonymous statistics: off',
+  'Сколько длилась партия, режим и итог. Без имён и личных данных, помогает с балансом.': 'Game length, mode and result. No names or personal data; it helps with balance.',
+  'Номер игрока на этом устройстве: {0}': 'Player number on this device: {0}',
+  'Сбросить прогресс кампании': 'Reset campaign progress',
+  'Миссии снова закроются, кроме первой.': 'All missions except the first will be locked again.',
+  'Сбросить прогресс кампании?': 'Reset campaign progress?',
+  'Звук': 'Sound', 'Музыка': 'Music', 'Подсказки': 'Hints',
+  /* quick game */
+  'Выберите цель партии. Затем выберите число игроков и расу.': 'Choose the goal of the game, then the number of players and your race.',
+  'Уничтожение': 'Conquest',
+  'Разрушьте все города противника, а затем его столицу.': 'Destroy all enemy cities, then their capital.',
+  'Захват Цитадели': 'Seize the Citadel',
+  'В центре карты стоит тёмная крепость, её гарнизон растёт каждую секунду. Кто первым возьмёт её штурмом, тот побеждает. Столицы разрушить нельзя.': 'A dark fortress stands in the middle of the map, and its garrison grows every second. Whoever storms it first wins. Capitals cannot be destroyed.',
+  'Выберите число игроков.': 'Choose the number of players.',
+  'Сменить цель': 'Change goal',
+  'Дуэль: вы против одного бота.': 'Duel: you against one bot.',
+  'Вы против двух ботов. Они в союзе и воюют только с вами.': 'You against two bots. They are allies and fight only you.',
+  'Трое игроков, каждый сам за себя: воюют все со всеми.': 'Three players, every man for himself: all against all.',
+  'С другом (PvP)': 'With a friend (PvP)',
+  '1 × 1 против живого игрока: вы получите ссылку, друг откроет её и подключится к вашей партии.': '1 × 1 against a real player: you get a link, your friend opens it and joins your game.',
+  'Небольшая стратегия на одного: развивайте город, грабьте логова и уничтожьте города врага, а затем и его столицу раньше, чем он сделает то же с вами.': 'A small single-player strategy game: grow your city, raid lairs and destroy the enemy’s cities and then their capital before they do the same to you.',
+  'Сменить режим': 'Change mode',
+  'Сложность ботов': 'Bot difficulty',
+  'Сложность': 'Difficulty',
+  'Лёгкий': 'Easy', 'Обычный': 'Normal', 'Тяжёлый': 'Hard',
+  'Цель: захват Цитадели. ': 'Goal: seize the Citadel. ',
+  'Цель: уничтожение. ': 'Goal: conquest. ',
+  'Режим: ': 'Mode: ',
+  '1 × 2, боты в союзе': '1 × 2, bots are allies',
+  '1 × 1 × 1, каждый за себя': '1 × 1 × 1, all against all',
+  'PvP: 1 × 1 против друга по ссылке': 'PvP: 1 × 1 against a friend via a link',
+  'Золото +15% · Оборона ×1,2 · Атака ×1': 'Gold +15% · Defense ×1.2 · Attack ×1',
+  'Атака ×1,14 · Оборона ×1 · Золото ×1': 'Attack ×1.14 · Defense ×1 · Gold ×1',
+  'Лучники ×1,2 · Дерево ×1,25 · Оборона ×0,95': 'Archers ×1.2 · Wood ×1.25 · Defense ×0.95',
+  'Чешуйчатый народ из Пепельных гор. Железа много, всадники на виверне бьют сильнее.': 'A scaled folk from the Ash Mountains. Plenty of iron, and their wyvern riders hit harder.',
+  'Железо ×1,3 · Всадники ×1,15 · Атака ×1,08 · Оборона ×1,1 · Золото ×0,9': 'Iron ×1.3 · Riders ×1.15 · Attack ×1.08 · Defense ×1.1 · Gold ×0.9',
+  /* play with a friend */
+  'Готовим ссылку…': 'Preparing the link…',
+  'Ссылка для друга': 'Link for your friend',
+  'Скопировать ссылку': 'Copy link',
+  'Скопировано': 'Copied',
+  'Поделиться': 'Share',
+  'Сыграем 1×1 в «Малые земли»?': 'Up for a 1×1 game of Small Lands?',
+  'Отправьте ссылку другу. Как только он откроет её и выберет расу, партия начнётся сама. Партию считает ваше устройство: не закрывайте эту вкладку и держите её открытой. Если друг отключится, его город возьмёт на себя бот, пока друг не вернётся по той же ссылке.': 'Send the link to a friend. As soon as they open it and pick a race, the game starts. Your device runs the game, so keep this tab open. If your friend disconnects, a bot takes over their city until they come back through the same link.',
+  'Вас зовут в игру': 'You’re invited to play',
+  'Друг приглашает вас на партию 1 × 1 «Малые земли». Выберите расу.': 'A friend invites you to a 1 × 1 game of Small Lands. Choose your race.',
+  'Играть в одиночку': 'Play solo',
+  'Переподключиться': 'Reconnect',
+  'Загружаем сетевую библиотеку…': 'Loading the network library…',
+  'Подключаемся к серверу соединений…': 'Connecting to the relay server…',
+  ' (попытка {0} из 4)': ' (attempt {0} of 4)',
+  'Не удалось запустить соединение.': 'Could not start the connection.',
+  'Не удаётся связаться с сервером соединений (0.peerjs.com). Возможно, его блокирует ваша сеть, провайдер или расширение браузера. Попробуйте другую сеть, мобильный интернет или VPN и нажмите «Отмена», затем выберите режим снова.': 'Can’t reach the relay server (0.peerjs.com). Your network, provider or a browser extension may be blocking it. Try another network, mobile data or a VPN, press “Cancel” and choose the mode again.',
+  'Ссылка готова. Ждём друга…': 'The link is ready. Waiting for your friend…',
+  'Ошибка соединения ({0}). Нажмите «Отмена» и попробуйте ещё раз.': 'Connection error ({0}). Press “Cancel” and try again.',
+  'сеть': 'network',
+  'Подключаемся к другу…': 'Connecting to your friend…',
+  'Сервер соединений ответил, но прямая связь с другом не установилась: сети телефона и компьютера не видят друг друга. Попробуйте подключить оба устройства к одной сети Wi-Fi или включить VPN на обоих. Проверьте также, что у друга открыта вкладка с игрой.': 'The relay server answered, but a direct link to your friend could not be made: your networks can’t see each other. Try putting both devices on the same Wi-Fi or turning on a VPN on both. Also check that your friend still has the game tab open.',
+  'Не удаётся связаться с сервером соединений. Попробуйте другую сеть или VPN.': 'Can’t reach the relay server. Try another network or a VPN.',
+  'Ищем друга…': 'Looking for your friend…',
+  'Ждём начала партии…': 'Waiting for the game to start…',
+  'Соединение закрыто.': 'Connection closed.',
+  'Не удалось загрузить сетевую библиотеку. Проверьте интернет или отключите блокировщики и попробуйте ещё раз.': 'Could not load the network library. Check your internet connection or turn off blockers and try again.',
+  'Игра не найдена: друг закрыл вкладку или ещё не в сети. Попросите его открыть игру и прислать ссылку снова.': 'Game not found: your friend closed the tab or is offline. Ask them to open the game and send the link again.',
+  'Ошибка соединения ({0}).': 'Connection error ({0}).',
+  'В этой партии уже играют двое.': 'Two players are already in this game.',
+  /* feedback */
+  'Что понравилось, что мешает, где непонятно или слишком сложно, какие есть идеи. Пишите как есть, любая мелочь пригодится.': 'What you liked, what gets in the way, what is unclear or too hard, any ideas. Write it as it is — every detail helps.',
+  'Например: на миссии «Когти» не успеваю отбиться от второй волны': 'For example: on the “Claws” mission I can’t hold off the second wave',
+  'Отправить': 'Send',
+  'Откроется Google Форма с вашим текстом, там нажмите «Отправить».': 'A Google Form will open with your text; press “Submit” there.',
+  'К отзыву добавится: {0}': 'Added to your feedback: {0}'
+};
+/*I18N_EN_END*/
 /* economy knobs: gold and iron were too plentiful after the first minutes, wood stays as is */
 var ECO = { goldLvl: 0.32, goldMkt: 0.5, iron: 0.36, lootGold: 0.8, lootIron: 0.8, demolish: 0.35 };
 var N = 5, TOTAL = 25, SPC = 8, END_T = 2700, MAX_CITIES = 3, MAX_ARMIES = 4;
@@ -4079,12 +4225,12 @@ function loadSave() {
 }
 function pref(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; }
 function renderTools() {
-  $('snd').textContent = 'Звук'; $('snd').className = 'linkbtn' + (ui.sound ? '' : ' off');
-  $('musb').textContent = 'Музыка'; $('musb').className = 'linkbtn' + (mus.on ? '' : ' off');
-  $('hnt').textContent = 'Подсказки'; $('hnt').className = 'linkbtn' + (ui.hints ? '' : ' off');
+  $('snd').textContent = T('Звук'); $('snd').className = 'linkbtn' + (ui.sound ? '' : ' off');
+  $('musb').textContent = T('Музыка'); $('musb').className = 'linkbtn' + (mus.on ? '' : ' off');
+  $('hnt').textContent = T('Подсказки'); $('hnt').className = 'linkbtn' + (ui.hints ? '' : ' off');
   document.querySelectorAll('[data-diff]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-diff') === ui.diff)); });
     var pd = $('play-desc');
-  if (pd) pd.textContent = (ui.obj === 'cit' ? 'Цель: захват Цитадели. ' : 'Цель: уничтожение. ') + 'Режим: ' + { duel: '1 × 1', ally: '1 × 2, боты в союзе', ffa: '1 × 1 × 1, каждый за себя', pvp: 'PvP: 1 × 1 против друга по ссылке' }[ui.play];
+  if (pd) pd.textContent = T(ui.obj === 'cit' ? 'Цель: захват Цитадели. ' : 'Цель: уничтожение. ') + T('Режим: ') + T({ duel: '1 × 1', ally: '1 × 2, боты в союзе', ffa: '1 × 1 × 1, каждый за себя', pvp: 'PvP: 1 × 1 против друга по ссылке' }[ui.play]);
   var db = $('diff-box'); if (db) db.hidden = ui.play === 'pvp';
   $('cont').hidden = !loadSave();
   try { window.scrollTo(0, 0); } catch (e) {}
@@ -4159,7 +4305,7 @@ function netLoad(ok, fail) {
   if (window.Peer) { ok(); return; }
   if (!netLoading) {
     netLoading = { cbs: [], done: false, left: PEER_SRC.length };
-    var fin = function (good) { if (netLoading.done) return; netLoading.done = true; var cbs = netLoading.cbs; netLoading = null; cbs.forEach(function (c) { good ? c[0]() : c[1]('Не удалось загрузить сетевую библиотеку. Проверьте интернет или отключите блокировщики и попробуйте ещё раз.'); }); };
+    var fin = function (good) { if (netLoading.done) return; netLoading.done = true; var cbs = netLoading.cbs; netLoading = null; cbs.forEach(function (c) { good ? c[0]() : c[1](T('Не удалось загрузить сетевую библиотеку. Проверьте интернет или отключите блокировщики и попробуйте ещё раз.')); }); };
     PEER_SRC.forEach(function (src) {
       var s = document.createElement('script'), tm = setTimeout(function () { miss(); }, 6000), gone = false;
       function miss() { if (gone) return; gone = true; clearTimeout(tm); s.remove(); if (netLoading && --netLoading.left <= 0) fin(false); }
@@ -4301,7 +4447,7 @@ function enterGame(msg) {
 function netHost(race) {
   netClose();
   net.role = 'host'; net.hostRace = race; net.id = '';
-  $('start').hidden = true; $('lobby').hidden = false; $('lobby-link').value = ''; $('lobby-st').textContent = 'Загружаем сетевую библиотеку…';
+  $('start').hidden = true; $('lobby').hidden = false; $('lobby-link').value = ''; $('lobby-st').textContent = T('Загружаем сетевую библиотеку…');
   netLoad(function () { netHostPeer(1); }, function (msg) { $('lobby-st').textContent = msg; });
 }
 /* the public broker is sometimes slow or drops a connection: retry with a fresh id a few times before giving up */
@@ -4309,29 +4455,29 @@ function netHostPeer(n) {
   if (net.role !== 'host') return;
   if (net.peer) { net.closing = true; try { net.peer.destroy(); } catch (e) {} net.closing = false; net.peer = null; }
   net.id = '';
-  $('lobby-st').textContent = 'Подключаемся к серверу соединений…' + (n > 1 ? ' (попытка ' + n + ' из 4)' : '');
+  $('lobby-st').textContent = T('Подключаемся к серверу соединений…') + (n > 1 ? T(' (попытка {0} из 4)', n) : '');
   var id = 'mz' + Math.random().toString(36).slice(2, 10), p, tm, retried = false;
-  try { p = new Peer(id, { debug: 0, config: NET_ICE }); } catch (e) { $('lobby-st').textContent = 'Не удалось запустить соединение.'; return; }
+  try { p = new Peer(id, { debug: 0, config: NET_ICE }); } catch (e) { $('lobby-st').textContent = T('Не удалось запустить соединение.'); return; }
   net.peer = p;
   function retry() {
     if (retried || net.peer !== p || net.role !== 'host' || net.id) return;
     retried = true; clearTimeout(tm);
     if (n < 4) netHostPeer(n + 1);
-    else $('lobby-st').textContent = 'Не удаётся связаться с сервером соединений (0.peerjs.com). Возможно, его блокирует ваша сеть, провайдер или расширение браузера. Попробуйте другую сеть, мобильный интернет или VPN и нажмите «Отмена», затем выберите режим снова.';
+    else $('lobby-st').textContent = T('Не удаётся связаться с сервером соединений (0.peerjs.com). Возможно, его блокирует ваша сеть, провайдер или расширение браузера. Попробуйте другую сеть, мобильный интернет или VPN и нажмите «Отмена», затем выберите режим снова.');
   }
   tm = setTimeout(retry, 6000);
   p.on('open', function (pid) {
     if (net.peer !== p) return;
     clearTimeout(tm); net.id = pid;
     $('lobby-link').value = location.origin + location.pathname + '#pvp=' + pid;
-    $('lobby-st').textContent = 'Ссылка готова. Ждём друга…';
+    $('lobby-st').textContent = T('Ссылка готова. Ждём друга…');
   });
   p.on('connection', function (c) { if (net.peer === p) netHostConn(c); });
   p.on('disconnected', function () { if (!net.closing && net.peer === p && net.id) try { p.reconnect(); } catch (e) {} });
   p.on('error', function (e) {
     if (net.closing || net.peer !== p) return;
     if (!net.id) { retry(); return; }
-    if (!G || !G.pvp) $('lobby-st').textContent = 'Ошибка соединения (' + ((e && e.type) || 'сеть') + '). Нажмите «Отмена» и попробуйте ещё раз.';
+    if (!G || !G.pvp) $('lobby-st').textContent = T('Ошибка соединения ({0}). Нажмите «Отмена» и попробуйте ещё раз.', (e && e.type) || T('сеть'));
   });
 }
 function netHostConn(c) {
@@ -4392,26 +4538,26 @@ function netJoin(hostId, race, again) {
   netClose();
   net.joinTry = again ? (net.joinTry || 0) : 0;
   net.role = 'guest'; net.hostId = hostId; net.race = race;
-  $('join').hidden = false; $('join-st').textContent = 'Подключаемся к другу…';
+  $('join').hidden = false; $('join-st').textContent = T('Подключаемся к другу…');
   netLoad(function () {
     var p;
-    try { p = new Peer({ debug: 0, config: NET_ICE }); } catch (e) { $('join-st').textContent = 'Не удалось запустить соединение.'; return; }
+    try { p = new Peer({ debug: 0, config: NET_ICE }); } catch (e) { $('join-st').textContent = T('Не удалось запустить соединение.'); return; }
     net.peer = p;
-    var jt = setTimeout(function () { if (net.peer === p && !net.inGame) $('join-st').textContent = net.srvOpen ? 'Сервер соединений ответил, но прямая связь с другом не установилась: сети телефона и компьютера не видят друг друга. Попробуйте подключить оба устройства к одной сети Wi-Fi или включить VPN на обоих. Проверьте также, что у друга открыта вкладка с игрой.' : 'Не удаётся связаться с сервером соединений. Попробуйте другую сеть или VPN.'; }, 20000);
+    var jt = setTimeout(function () { if (net.peer === p && !net.inGame) $('join-st').textContent = net.srvOpen ? T('Сервер соединений ответил, но прямая связь с другом не установилась: сети телефона и компьютера не видят друг друга. Попробуйте подключить оба устройства к одной сети Wi-Fi или включить VPN на обоих. Проверьте также, что у друга открыта вкладка с игрой.') : T('Не удаётся связаться с сервером соединений. Попробуйте другую сеть или VPN.'); }, 20000);
     net.srvOpen = false;
     setTimeout(function () { if (net.peer === p && !net.srvOpen && !net.inGame && net.joinTry < 3) { net.joinTry++; netJoin(hostId, race, true); } }, 6000);
     p.on('open', function () {
-      net.srvOpen = true; $('join-st').textContent = 'Ищем друга…';
+      net.srvOpen = true; $('join-st').textContent = T('Ищем друга…');
       var c = p.connect(hostId, { reliable: true, serialization: 'json' });
       net.conn = c;
-      c.on('open', function () { clearTimeout(jt); net.lastIn = Date.now(); c.send({ t: 'hello', race: race }); $('join-st').textContent = 'Ждём начала партии…'; });
+      c.on('open', function () { clearTimeout(jt); net.lastIn = Date.now(); c.send({ t: 'hello', race: race }); $('join-st').textContent = T('Ждём начала партии…'); });
       c.on('data', netGuestMsg);
-      c.on('close', function () { if (net.conn === c) { if (!net.inGame && !net.closing) $('join-st').textContent = 'Соединение закрыто.'; netLost(); } });
+      c.on('close', function () { if (net.conn === c) { if (!net.inGame && !net.closing) $('join-st').textContent = T('Соединение закрыто.'); netLost(); } });
       c.on('error', function () { if (net.conn === c) netLost(); });
     });
     p.on('error', function (e) {
       if (net.closing) return;
-      var t = e && e.type === 'peer-unavailable' ? 'Игра не найдена: друг закрыл вкладку или ещё не в сети. Попросите его открыть игру и прислать ссылку снова.' : 'Ошибка соединения (' + ((e && e.type) || 'сеть') + ').';
+      var t = e && e.type === 'peer-unavailable' ? T('Игра не найдена: друг закрыл вкладку или ещё не в сети. Попросите его открыть игру и прислать ссылку снова.') : T('Ошибка соединения ({0}).', (e && e.type) || T('сеть'));
       if (net.inGame) netLost(); else $('join-st').textContent = t;
     });
   }, function (msg) { $('join-st').textContent = msg; });
@@ -4436,7 +4582,7 @@ function netJoin2(hostId, race) {
 function netGuestMsg(m) {
   if (!m) return;
   net.lastIn = Date.now();
-  if (m.t === 'busy') { net.closing = true; $('join-st').textContent = 'В этой партии уже играют двое.'; try { net.peer.destroy(); } catch (e) {} net.closing = false; return; }
+  if (m.t === 'busy') { net.closing = true; $('join-st').textContent = T('В этой партии уже играют двое.'); try { net.peer.destroy(); } catch (e) {} net.closing = false; return; }
   if (m.t === 'rm') { if (RACES[m.race] && G && G.over) { net.rmFoe = m.race; rmShow(); } return; }
   if (m.t !== 'snap' || !m.d) return;
   var wasOver = !!(G && G.pvp && G.over);
@@ -4764,7 +4910,7 @@ document.addEventListener('visibilitychange', function () {
 var FB_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdePsYxUyCwQ7Ko6-6SUG3Ja2leVWyxe-ozMhFujT2ZV5dR0A/viewform?usp=pp_url';
 var FB_TEXT = 'entry.1374260967', FB_INFO = 'entry.1000739274';
 function fbInfo() {
-  var parts = ['v' + NEWS_VER], w = window.innerWidth, h = window.innerHeight;
+  var parts = ['v' + NEWS_VER + (LANG !== 'ru' ? ' ' + LANG : '')], w = window.innerWidth, h = window.innerHeight;
   parts.push((matchMedia('(pointer: coarse)').matches ? 'телефон' : 'ПК') + ' ' + w + '×' + h);
   try { if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) parts.push('приложение'); else parts.push('браузер'); } catch (e) {}
   try {
@@ -4777,7 +4923,7 @@ function fbInfo() {
 }
 function openFb() {
   $('fb-text').value = pref('mz3-fb') || '';
-  $('fb-info').textContent = 'К отзыву добавится: ' + fbInfo();
+  $('fb-info').textContent = T('К отзыву добавится: {0}', fbInfo());
   $('fb').hidden = false;
 }
 $('fbb').addEventListener('click', openFb);
@@ -4833,7 +4979,7 @@ function instShow() {
   var later = 0; try { later = +localStorage.getItem('mz3-inst-later') || 0; } catch (e) {}
   var ok = !isApp() && Date.now() > later && (instEv || instIOS());
   box.hidden = !ok;
-  if (ok && !instEv) { $('inst-t').textContent = 'Нажмите «Поделиться» внизу Safari, затем «На экран „Домой“».'; $('inst-go').hidden = true; }
+  if (ok && !instEv) { $('inst-t').textContent = T('Нажмите «Поделиться» внизу Safari, затем «На экран „Домой“».'); $('inst-go').hidden = true; }
 }
 window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); instEv = e; instShow(); });
 window.addEventListener('appinstalled', function () { instEv = null; $('inst').hidden = true; });
@@ -4842,7 +4988,7 @@ function renderMenu() {
   var tipOff = false; try { tipOff = localStorage.getItem('mz3-tut-tip') === '0'; } catch (e) {}
   $('tuttip').hidden = tipOff || !!campLoad().done.tut;
   var d = campLoad(), n = MISSIONS.filter(function (m) { return d.done[m.id]; }).length;
-  $('m-camp-s').textContent = n ? 'Пройдено ' + n + ' из ' + MISSIONS.length + '. Продолжить путь к Цитадели.' : '10 миссий: начните с короткого обучения.';
+  $('m-camp-s').textContent = n ? T('Пройдено {0} из {1}. Продолжить путь к Цитадели.', n, MISSIONS.length) : T('10 миссий: начните с короткого обучения.');
   $('cont').hidden = !loadSave();
 }
 function renderCamp() {
@@ -4899,14 +5045,44 @@ function startMission(i) {
   enterGame('Миссия ' + (i + 1) + ': ' + m.name + '. ' + m.goalText);
 }
 function renderSett() {
-  $('s-snd').innerHTML = '<strong>Звук: ' + (ui.sound ? 'включён' : 'выключен') + '</strong><span>Сигналы тревоги и звуки боя.</span>';
-  $('s-mus').innerHTML = '<strong>Музыка: ' + (mus.on ? 'включена' : 'выключена') + '</strong><span>Тихий фон во время партии, у каждой расы свой.</span>';
-  $('s-hnt').innerHTML = '<strong>Подсказки: ' + (ui.hints ? 'включены' : 'выключены') + '</strong><span>Совет над картой о следующем шаге.</span>';
+  $('s-lang').innerHTML = '<strong>' + T('Язык / Language: русский') + '</strong><span>' + T('Русский или английский. Нажмите, чтобы переключить.') + '</span>';
+  $('s-snd').innerHTML = '<strong>' + T(ui.sound ? 'Звук: включён' : 'Звук: выключен') + '</strong><span>' + T('Сигналы тревоги и звуки боя.') + '</span>';
+  $('s-mus').innerHTML = '<strong>' + T(mus.on ? 'Музыка: включена' : 'Музыка: выключена') + '</strong><span>' + T('Тихий фон во время партии, у каждой расы свой.') + '</span>';
+  $('s-hnt').innerHTML = '<strong>' + T(ui.hints ? 'Подсказки: включены' : 'Подсказки: выключены') + '</strong><span>' + T('Совет над картой о следующем шаге.') + '</span>';
   var dk = document.documentElement.getAttribute('data-theme') !== 'light';
-  $('s-thm').innerHTML = '<strong>Тема: ' + (dk ? 'тёмная' : 'светлая') + '</strong><span>Нажмите, чтобы переключить.</span>';
+  $('s-thm').innerHTML = '<strong>' + T(dk ? 'Тема: тёмная' : 'Тема: светлая') + '</strong><span>' + T('Нажмите, чтобы переключить.') + '</span>';
   var f = $('fsb'); $('s-fs').hidden = !f || f.hidden;
-  $('s-fs').innerHTML = '<strong>Во весь экран</strong><span>Убирает адресную строку браузера.</span>';
-  $('s-stat').innerHTML = '<strong>Анонимная статистика: ' + (statOn() ? 'включена' : 'выключена') + '</strong><span>Сколько длилась партия, режим и итог. Без имён и личных данных, помогает с балансом.</span><span style="opacity:.7;font-size:.85em">Номер игрока на этом устройстве: ' + statPid() + '</span>';
+  $('s-fs').innerHTML = '<strong>' + T('Во весь экран') + '</strong><span>' + T('Убирает адресную строку браузера.') + '</span>';
+  $('s-stat').innerHTML = '<strong>' + T(statOn() ? 'Анонимная статистика: включена' : 'Анонимная статистика: выключена') + '</strong><span>' + T('Сколько длилась партия, режим и итог. Без имён и личных данных, помогает с балансом.') + '</span><span style="opacity:.7;font-size:.85em">' + T('Номер игрока на этом устройстве: {0}', statPid()) + '</span>';
+  $('s-reset').innerHTML = '<strong>' + T('Сбросить прогресс кампании') + '</strong><span>' + T('Миссии снова закроются, кроме первой.') + '</span>';
+}
+/* static texts of the page: every text node and label found in the dictionary is swapped; the Russian original is kept to switch back */
+var I18N_ATTR = ['aria-label', 'placeholder', 'alt', 'title'];
+function i18nVal(o, k, v) {
+  var src = o._i18n && o._i18n[k] && v === o._i18n[k].out ? o._i18n[k].ru : v;
+  var t = src.trim(); if (!t) return v;
+  var out = src.replace(t, T(t));
+  if (!o._i18n) o._i18n = {};
+  o._i18n[k] = { ru: src, out: out };
+  return out;
+}
+function i18nStatic() {
+  document.documentElement.lang = LANG;
+  document.title = T('Малые земли');
+  var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
+  while ((n = w.nextNode())) {
+    var pn = n.parentNode.nodeName; if (pn === 'SCRIPT' || pn === 'STYLE') continue;
+    var v = n.nodeValue, r = i18nVal(n, 'text', v); if (r !== v) n.nodeValue = r;
+  }
+  I18N_ATTR.forEach(function (a) {
+    document.querySelectorAll('[' + a + ']').forEach(function (el) { var v = el.getAttribute(a), r = i18nVal(el, a, v); if (r !== v) el.setAttribute(a, r); });
+  });
+}
+function newsLabel() { var ns = document.querySelector('#news summary'); if (ns) ns.textContent = T(pref('mz3-seen') !== NEWS_VER ? 'Что нового · есть обновления' : 'Что нового'); }
+function setLang(l) {
+  LANG = l === 'en' ? 'en' : 'ru'; pref('mz3-lang', LANG);
+  i18nStatic(); newsLabel(); renderSett(); renderTools(); renderMenu();
+  if (ui.running) render();
 }
 function showStart() { document.body.classList.remove('notop'); if (window.mzUpdate) { location.reload(); return; } ui.running = false; ui.dlg = null; renderDialog(); renderTools(); hideAllMenus(); $('menu').hidden = false; renderMenu(); }
 document.querySelectorAll('[data-obj]').forEach(function (b) {
@@ -4940,13 +5116,14 @@ $('br-go').addEventListener('click', function () { startMission(ui.mis); });
 $('m-ach').addEventListener('click', function () { renderAch(); $('ach').hidden = false; });
 $('m-sett').addEventListener('click', function () { renderSett(); $('sett').hidden = false; });
 $('sett-close').addEventListener('click', function () { $('sett').hidden = true; });
+$('s-lang').addEventListener('click', function () { setLang(LANG === 'ru' ? 'en' : 'ru'); });
 $('s-snd').addEventListener('click', function () { $('snd').click(); renderSett(); });
 $('s-mus').addEventListener('click', function () { $('musb').click(); renderSett(); });
 $('s-hnt').addEventListener('click', function () { $('hnt').click(); renderSett(); });
 $('s-thm').addEventListener('click', function () { $('thm').click(); renderSett(); });
 $('s-fs').addEventListener('click', function () { $('fsb').click(); setTimeout(renderSett, 300); });
 $('s-stat').addEventListener('click', function () { pref('mz3-stat', statOn() ? '0' : '1'); renderSett(); });
-$('s-reset').addEventListener('click', function () { if (!confirm('Сбросить прогресс кампании?')) return; try { localStorage.removeItem(CAMP_KEY); } catch (e) {} renderCamp(); renderMenu(); });
+$('s-reset').addEventListener('click', function () { if (!confirm(T('Сбросить прогресс кампании?'))) return; try { localStorage.removeItem(CAMP_KEY); } catch (e) {} renderCamp(); renderMenu(); });
 $('o-next').addEventListener('click', function () { var i = G && G.mission ? G.mission.i : 0; ui.running = false; $('over').hidden = true; if (i + 1 < MISSIONS.length) showBrief(i + 1); else showStart(); });
 $('o-retry').addEventListener('click', function () { var i = G && G.mission ? G.mission.i : 0; $('over').hidden = true; startMission(i); });
 $('o-menu').addEventListener('click', function () { ui.running = false; $('over').hidden = true; renderCamp(); $('camp').hidden = false; });
@@ -4977,9 +5154,9 @@ $('join-cancel').addEventListener('click', function () { netClose(); try { histo
 $('lobby-cancel').addEventListener('click', function () { netClose(); showStart(); });
 $('lobby-copy').addEventListener('click', function () {
   var i = $('lobby-link'); if (!i.value) return;
-  try { navigator.clipboard.writeText(i.value).then(function () { $('lobby-copy').textContent = 'Скопировано'; }, function () { i.select(); }); } catch (e) { i.select(); }
+  try { navigator.clipboard.writeText(i.value).then(function () { $('lobby-copy').textContent = T('Скопировано'); }, function () { i.select(); }); } catch (e) { i.select(); }
 });
-if (navigator.share) { $('lobby-share').hidden = false; $('lobby-share').addEventListener('click', function () { var l = $('lobby-link').value; if (l) navigator.share({ title: 'Малые земли', text: 'Сыграем 1×1 в «Малые земли»?', url: l }).catch(function () {}); }); }
+if (navigator.share) { $('lobby-share').hidden = false; $('lobby-share').addEventListener('click', function () { var l = $('lobby-link').value; if (l) navigator.share({ title: T('Малые земли'), text: T('Сыграем 1×1 в «Малые земли»?'), url: l }).catch(function () {}); }); }
 $('netmsg-b').addEventListener('click', function () { if (net.role === 'guest') { var h = net.hostId, r = net.race; net.closing = true; try { net.peer.destroy(); } catch (e) {} net.closing = false; net.peer = null; net.conn = null; net.role = 'guest'; netBar('Подключаемся…'); netJoin2(h, r); } });
 document.addEventListener('pointerdown', function () { ui.pressing = true; });
 document.addEventListener('pointerup', function () { setTimeout(function () { ui.pressing = false; }, 80); });
@@ -4990,13 +5167,15 @@ mus.on = pref('mz3-mus') !== '0'; ui.sound = pref('mz3-snd') !== '0'; ui.hints =
 ui.play = pref('mz3-play'); if (['duel', 'ally', 'ffa'].indexOf(ui.play) < 0) ui.play = 'duel';
 ui.obj = pref('mz3-obj') === 'cit' ? 'cit' : 'kill';
 $('ri-g').innerHTML = ICONS.gold; $('ri-w').innerHTML = ICONS.lumber; $('ri-i').innerHTML = ICONS.tunnel;
+LANG = pref('mz3-lang') || (LANG_AUTO ? langDetect() : 'ru'); if (LANG !== 'en') LANG = 'ru';
+i18nStatic();
 G = newGame('human', 'orc');
 selectCell(ownCities(G, 'p')[0].cell);
 renderTools();
 render();
 renderMenu();
 cheatShow();
-try { var nd = $('news'), ns = nd.querySelector('summary'); if (pref('mz3-seen') !== NEWS_VER) ns.textContent = 'Что нового · есть обновления'; nd.addEventListener('toggle', function () { if (nd.open) { pref('mz3-seen', NEWS_VER); ns.textContent = 'Что нового'; } }); } catch (e) {}
+try { var nd = $('news'); newsLabel(); nd.addEventListener('toggle', function () { if (nd.open) { pref('mz3-seen', NEWS_VER); newsLabel(); } }); } catch (e) {}
 (function () {
   var m = /[#&]pvp=([\w-]+)/.exec(location.hash || '');
   if (m) { netLoad(function () {}, function () {}); net.hostId = m[1]; $('modes').hidden = true; $('obj').hidden = true; $('menu').hidden = true; $('join').hidden = false; }
