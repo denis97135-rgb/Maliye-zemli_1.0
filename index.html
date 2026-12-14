@@ -5,6 +5,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#17202a">
+<meta name="apple-mobile-web-app-title" content="Small Lands">
+<meta name="application-name" content="Small Lands">
 <link rel="preconnect" href="https://0.peerjs.com" crossorigin>
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
 <script>try { var th = localStorage.getItem("mz3-theme"); if (th === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {}</script>
@@ -1247,7 +1249,7 @@ I18N.en = {
   "Противник усилил владение: ": "The enemy reinforced a holding: ",
   "Вы взяли Цитадель!": "You took the Citadel!",
   "Противник взял Цитадель!": "The enemy took the Citadel!",
-  " разгромила: ": " defeated: ",
+  " разгромила: ": " cleared: ",
   ". Добыча: ": ". Loot: ",
   " погибла у логова: ": " was wiped out at the lair: ",
   " погибла у владения: ": " was wiped out at the holding: ",
@@ -2011,7 +2013,10 @@ I18N.en = {
   "Полководцы стали сильнее после 5-й волны, боты умнее и играют с бонусом дохода на сложных режимах.": "Warlords are stronger after the 5th wave, and bots are smarter and get an income bonus on harder modes.",
   'К вам идёт армия {0}: {1}': 'The {0} army is coming at you: {1}',
   'Армия {0} идёт на {1}': 'The {0} army is marching on {1}',
-  'Тревога! Армия {0} идёт на {1}': 'Alarm! The {0} army is marching on {1}'
+  'Тревога! Армия {0} идёт на {1}': 'Alarm! The {0} army is marching on {1}',
+  'Бандиты ограбили {0}: у вас пропало 12% казны. Башня защитила бы город': 'Bandits robbed {0}: you lost 12% of your treasury. A tower would have protected the city',
+  'Бандиты ограбили {0}: у противника пропало 12% казны. Башня защитила бы город': 'Bandits robbed {0}: the enemy lost 12% of its treasury. A tower would have protected the city',
+  'Ваша столица уничтожена: {0} победили.': 'Your capital is destroyed: {0} won.'
 };
 /*I18N_EN_END*/
 /* economy knobs: gold and iron were too plentiful after the first minutes, wood stays as is */
@@ -3395,7 +3400,7 @@ function updateEvents(g) {
     if (!c) return;
     if (c.b.tower > 0) { ev(g, side, T('Бандиты напали на ') + c.name + T(', но башня их отогнала'), 'good'); return; }
     RES.forEach(function (k) { g.res[side][k] = Math.floor(g.res[side][k] * 0.88); });
-    ev(g, side, T('Бандиты ограбили ') + c.name + ': ' + who.toLowerCase() + T(' пропало 12% казны. Башня защитила бы город'), 'bad');
+    ev(g, side, T(side === 'p' ? 'Бандиты ограбили {0}: у вас пропало 12% казны. Башня защитила бы город' : 'Бандиты ограбили {0}: у противника пропало 12% казны. Башня защитила бы город', c.name), 'bad');
   } else if (kind === 5) {
     var capm = capitalOf(g, side);
     if (!capm) return;
@@ -5864,7 +5869,7 @@ function showOver() {
     if (win) { t = T('Победа'); d = T('Нейтральный полководец разрушил столицу противника, а ваша выстояла.'); }
     else { t = T('Поражение'); d = T('Нейтральный полководец разрушил вашу столицу. В следующий раз держите больше войск, стройте стены и башни.'); }
   } else if (win) { t = T('Победа'); d = three ? T('Вы уничтожили столицы обоих противников.') : T('Вы уничтожили вражескую столицу.'); }
-  else { t = T('Поражение'); d = three ? T('Ваша столица уничтожена: ') + SNAME[o.winner].toLowerCase() + T(' победили.') : T('Противник уничтожил вашу столицу.'); }
+  else { t = T('Поражение'); d = three ? T('Ваша столица уничтожена: {0} победили.', LANG === 'en' ? SNAME[o.winner] : SNAME[o.winner].toLowerCase()) : T('Противник уничтожил вашу столицу.'); }
   var ms = G.mission, mi = ms ? MISSIONS[ms.i] : null, stars = 0;
   if (mi) {
     if (win) { t = T('Победа'); d = mi.win; stars = missionStars(G); if (!G.cheat) campDone(ms.i, stars); }

@@ -1,4 +1,4 @@
-const CACHE = "malye-zemli-v82";
+const CACHE = "malye-zemli-v83";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./campaign-map.webp", "./city-human.webp", "./city-orc.webp", "./city-elf.webp", "./city-dracon.webp"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => {

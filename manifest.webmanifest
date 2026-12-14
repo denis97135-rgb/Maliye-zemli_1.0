@@ -1,8 +1,8 @@
 {
-  "name": "Малые земли",
-  "short_name": "Малые земли",
-  "description": "Стратегия в реальном времени на карте 5 на 5: города, герой, армии и нейтральные полководцы.",
-  "lang": "ru",
+  "name": "Small Lands",
+  "short_name": "Small Lands",
+  "description": "A real-time strategy game on a 5×5 map: cities, a hero, armies and neutral warlords.",
+  "lang": "en",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
