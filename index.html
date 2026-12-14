@@ -2016,7 +2016,8 @@ I18N.en = {
   'Тревога! Армия {0} идёт на {1}': 'Alarm! The {0} army is marching on {1}',
   'Бандиты ограбили {0}: у вас пропало 12% казны. Башня защитила бы город': 'Bandits robbed {0}: you lost 12% of your treasury. A tower would have protected the city',
   'Бандиты ограбили {0}: у противника пропало 12% казны. Башня защитила бы город': 'Bandits robbed {0}: the enemy lost 12% of its treasury. A tower would have protected the city',
-  'Ваша столица уничтожена: {0} победили.': 'Your capital is destroyed: {0} won.'
+  'Ваша столица уничтожена: {0} победили.': 'Your capital is destroyed: {0} won.',
+  'Откройте форму по этой ссылке': 'Open the form with this link'
 };
 /*I18N_EN_END*/
 /* economy knobs: gold and iron were too plentiful after the first minutes, wood stays as is */
@@ -4579,7 +4580,7 @@ function reinforceBlock(c) {
 }
 /* current defense of a city: garrison (incl. resting), wall, tower, city level, terrain, hero; enemy siege engines not counted */
 function defNote(c) {
-  var n = tot(cityUnits(c)), m10 = n % 10, m100 = n % 100, parts = [n + ' ' + (m10 === 1 && m100 !== 11 ? T('воин') : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? T('воина') : T('воинов'))];
+  var n = tot(cityUnits(c)), m10 = n % 10, m100 = n % 100, parts = [n + ' ' + PL(n, 'воин|воина|воинов', 'warrior|warriors')];
   if (c.b.wall) parts.push(T('стена ') + LV(c.b.wall));
   if (c.b.tower) parts.push(T('башня ') + LV(c.b.tower));
   var hr = G.hero[c.side]; if (hr.st === 'idle' && hr.city === c.id) parts.push(T('герой'));
@@ -5550,7 +5551,7 @@ function netHostPeer(n) {
   p.on('open', function (pid) {
     if (net.peer !== p) return;
     clearTimeout(tm); net.id = pid;
-    $('lobby-link').value = location.origin + location.pathname + '#pvp=' + pid;
+    $('lobby-link').value = (ITCH ? HOME_URL : location.origin + location.pathname) + '#pvp=' + pid;
     $('lobby-st').textContent = T('Ссылка готова. Ждём друга…');
   });
   p.on('connection', function (c) { if (net.peer === p) netHostConn(c); });
@@ -5947,7 +5948,7 @@ function statPid() {
 }
 function devInfo() {
   var d = (matchMedia('(pointer: coarse)').matches ? 'телефон' : 'ПК') + ' ' + window.innerWidth + '×' + window.innerHeight;
-  try { d += (matchMedia('(display-mode: standalone)').matches || navigator.standalone) ? ' · приложение' : ' · браузер'; } catch (e) {}
+  try { d += ITCH ? ' · itch' : (matchMedia('(display-mode: standalone)').matches || navigator.standalone) ? ' · приложение' : ' · браузер'; } catch (e) {}
   return d;
 }
 function gameWhere(g) {
@@ -5993,7 +5994,7 @@ var FB_TEXT = 'entry.1374260967', FB_INFO = 'entry.1000739274';
 function fbInfo() {
   var parts = ['v' + NEWS_VER + (LANG !== 'ru' ? ' ' + LANG : '')], w = window.innerWidth, h = window.innerHeight;
   parts.push((matchMedia('(pointer: coarse)').matches ? 'телефон' : 'ПК') + ' ' + w + '×' + h);
-  try { if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) parts.push('приложение'); else parts.push('браузер'); } catch (e) {}
+  try { if (ITCH) parts.push('itch'); else if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) parts.push('приложение'); else parts.push('браузер'); } catch (e) {}
   try {
     if (typeof G !== 'undefined' && G && !G.over) {
       var where = G.mission ? 'миссия «' + RU((MISSIONS[G.mission.i] || {}).name || G.mission.id) + '»' : G.diffId === 'pvp' ? 'игра с другом' : 'быстрая игра ' + G.mode + (G.cit ? ' цитадель' : '') + ' ' + G.diffId;
@@ -6016,12 +6017,12 @@ $('fb-send').addEventListener('click', function () {
   if (!t) { $('fb-text').focus(); return; }
   var url = FB_URL + '&' + FB_TEXT + '=' + encodeURIComponent(t) + '&' + FB_INFO + '=' + encodeURIComponent(fbInfo());
   var w = null; try { w = window.open(url, '_blank'); if (w) w.opener = null; } catch (e) {}
-  if (!w) location.href = url;
+  if (!w) { if (ITCH) { $('fb-info').innerHTML = '<a href="' + url.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener">' + T('Откройте форму по этой ссылке') + '</a>'; return; } location.href = url; }
   pref('mz3-fb', ''); $('fb-text').value = ''; $('fb').hidden = true;
 });
 (function () {
   var b = $('fsb'), de = document.documentElement, standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) || navigator.standalone;
-  if (!b || standalone || !(de.requestFullscreen || de.webkitRequestFullscreen)) return;
+  if (!b || standalone || !(de.requestFullscreen || de.webkitRequestFullscreen) || document.fullscreenEnabled === false) return;
   b.hidden = false;
   b.addEventListener('click', function () {
     try {
@@ -6051,12 +6052,16 @@ function campLv() { var l = campLoad().lv; return l === 'lo' || l === 'hi' ? l :
 function campSetLv(l) { var d = campLoad(); d.lv = l; try { localStorage.setItem(CAMP_KEY, JSON.stringify(d)); } catch (e) {} }
 function campOpen(i) { return i === 0 || !!campLoad().done[MISSIONS[i - 1].id]; }
 function hideAllMenus() { ['start', 'modes', 'obj', 'menu', 'camp', 'brief', 'sett', 'ach', 'join', 'lobby', 'cheat', 'hero'].forEach(function (k) { var e = $(k); if (e) e.hidden = true; }); }
+/* itch.io build: the game runs in an iframe on *.itch.zone, so no install offer, no service worker, and friend links lead to the GitHub copy */
+var ITCH = /(^|\.)itch\.(zone|io)$/.test(location.hostname) || /[?&]itch\b/.test(location.search);
+var HOME_URL = 'https://denis97135-rgb.github.io/Maliye-zemli_1.0/';
 /* install offer: Chrome fires beforeinstallprompt only when the app is not installed; iOS Safari gets a how-to instead */
 var instEv = null;
 function isApp() { try { return matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches || !!navigator.standalone; } catch (e) { return false; } }
 function instIOS() { var u = navigator.userAgent || ''; return /iPhone|iPad|iPod/.test(u) && !/CriOS|FxiOS/.test(u); }
 function instShow() {
   var box = $('inst'); if (!box) return;
+  if (ITCH) { box.hidden = true; return; }
   var later = 0; try { later = +localStorage.getItem('mz3-inst-later') || 0; } catch (e) {}
   var ok = !isApp() && Date.now() > later && (instEv || instIOS());
   box.hidden = !ok;
@@ -6277,7 +6282,8 @@ try { var nd = $('news'); newsLabel(); nd.addEventListener('toggle', function ()
 setInterval(frame, 100);
 </script>
 <script>
-if ("serviceWorker" in navigator) window.addEventListener("load", function () {
+if ("serviceWorker" in navigator && typeof ITCH !== "undefined" && ITCH) { navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }).catch(function () {}); }
+else if ("serviceWorker" in navigator) window.addEventListener("load", function () {
   var had = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js").then(function (reg) {
     var chk = function () { try { reg.update(); } catch (e) {} };
