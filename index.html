@@ -74,6 +74,10 @@ body {
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
+/* Yandex Games: the window itself never scrolls (the game scrolls inside body); no text selection, callouts or pull-to-refresh */
+html:has(body.yan) { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body.yan { height: 100%; overflow-y: auto; overscroll-behavior: none; -webkit-overflow-scrolling: touch; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+body.yan input, body.yan textarea { -webkit-user-select: text; user-select: text; }
 .app { max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
 button { font: inherit; color: inherit; touch-action: manipulation; }
 button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -839,10 +843,11 @@ function PL(n, ru, en) {
 function RU(s) { var d = I18N[LANG]; if (LANG === 'ru' || !d) return s; for (var k in d) if (d[k] === s) return k; return s; }
 /* level label: '2 ур.' / 'lvl 2' */
 function LV(n) { return LANG === 'en' ? 'lvl ' + n : n + ' ур.'; }
+function langPick(l) { return /^(ru|be|kk|ky|uz|tg)\b/i.test(String(l || '')) ? 'ru' : 'en'; }
 function langDetect() {
   var l = '';
   try { l = String((navigator.languages && navigator.languages[0]) || navigator.language || ''); } catch (e) {}
-  return /^(ru|be|kk|ky|uz|tg)\b/i.test(l) ? 'ru' : 'en';
+  return langPick(l);
 }
 /*I18N_EN_START*/
 I18N.en = {
@@ -5188,7 +5193,7 @@ function musUpdate() {
   if (now0 - mus.t < 400) return;
   mus.t = now0;
   try {
-    var want = mus.on && G && ui.running && !G.over && !document.hidden;
+    var want = mus.on && G && ui.running && !G.over && !document.hidden && !ui.away;
     if (!want) { if (mus.master) { mus.master.master.gain.setTargetAtTime(0, ui.ac.currentTime, 0.6); mus.next = 0; } return; }
     if (!ui.ac) ui.ac = new (window.AudioContext || window.webkitAudioContext)();
     var ac = ui.ac;
@@ -5258,7 +5263,7 @@ function cheatDo(k) {
   document.addEventListener('keydown', function (e) { if (e.ctrlKey && e.shiftKey && (e.key === 'K' || e.key === 'k')) { pref('mz3-test', cheatOn() ? '0' : '1'); cheatShow(); } });
 })();
 function snd(kind) {
-  if (!ui.sound) return;
+  if (!ui.sound || ui.away) return;
   try {
     if (!ui.ac) ui.ac = new (window.AudioContext || window.webkitAudioContext)();
     if (ui.ac.state === 'suspended') ui.ac.resume();
@@ -5316,7 +5321,7 @@ function renderTools() {
   if (pd) pd.textContent = T(ui.obj === 'cit' ? T('Цель: захват Цитадели. ') : T('Цель: уничтожение. ')) + T('Режим: ') + T({ duel: '1 × 1', ally: T('1 × 2, боты в союзе'), ffa: T('1 × 1 × 1, каждый за себя'), pvp: T('PvP: 1 × 1 против друга по ссылке') }[ui.play]);
   var db = $('diff-box'); if (db) db.hidden = ui.play === 'pvp';
   $('cont').hidden = !loadSave();
-  try { window.scrollTo(0, 0); } catch (e) {}
+  try { window.scrollTo(0, 0); document.body.scrollTop = 0; } catch (e) {}
 }
 
 /* ----- achievements ----- */
@@ -5912,6 +5917,7 @@ document.addEventListener('keydown', function (e) {
   if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.classList && e.target.classList.contains('slot')) { e.preventDefault(); onPanel({ target: e.target }); }
 });
 window.addEventListener('scroll', positionDlg, { passive: true });
+document.body.addEventListener('scroll', positionDlg, { passive: true });
 window.addEventListener('resize', positionDlg);
 $('marches').addEventListener('click', function (e) {
   var b = e.target.closest('[data-act="recall"]');
@@ -5952,7 +5958,7 @@ $('ach-close').addEventListener('click', function () { $('ach').hidden = true; }
 /* anonymous play stats: one row per finished or interrupted game in a Google Form */
 var ST_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScRkzWASFIBD3W40R7jS921HjpSuT29bjWvGFdWz81zrYuy_A/formResponse';
 var ST_F = { pid: 'entry.258493698', ver: 'entry.213966750', dev: 'entry.1852289374', mode: 'entry.1637523525', race: 'entry.1660616069', res: 'entry.515656611', min: 'entry.580183103' };
-function statOn() { return pref('mz3-stat') !== '0'; }
+function statOn() { return !YAN && pref('mz3-stat') !== '0'; }
 function statPid() {
   var id = pref('mz3-pid');
   if (!id) { id = Math.random().toString(36).slice(2, 8); pref('mz3-pid', id); }
@@ -6067,13 +6073,17 @@ function hideAllMenus() { ['start', 'modes', 'obj', 'menu', 'camp', 'brief', 'se
 /* itch.io build: the game runs in an iframe on *.itch.zone, so no install offer, no service worker, and friend links lead to the GitHub copy */
 var ITCH = /(^|\.)itch\.(zone|io)$/.test(location.hostname) || /[?&]itch\b/.test(location.search);
 var HOME_URL = 'https://denis97135-rgb.github.io/Maliye-zemli_1.0/';
+/* Yandex Games build: the game runs in an iframe on Yandex servers; outside hosts and links are not allowed there, so no install offer,
+   service worker, feedback form, statistics or game with a friend; the language comes from the SDK */
+var YAN = /(^|\.)yandex\.net$/.test(location.hostname) || /[?&]yan\b/.test(location.search);
+var ysdk = null;
 /* install offer: Chrome fires beforeinstallprompt only when the app is not installed; iOS Safari gets a how-to instead */
 var instEv = null;
 function isApp() { try { return matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches || !!navigator.standalone; } catch (e) { return false; } }
 function instIOS() { var u = navigator.userAgent || ''; return /iPhone|iPad|iPod/.test(u) && !/CriOS|FxiOS/.test(u); }
 function instShow() {
   var box = $('inst'); if (!box) return;
-  if (ITCH) { box.hidden = true; return; }
+  if (ITCH || YAN) { box.hidden = true; return; }
   var later = 0; try { later = +localStorage.getItem('mz3-inst-later') || 0; } catch (e) {}
   var ok = !isApp() && Date.now() > later && (instEv || instIOS());
   box.hidden = !ok;
@@ -6192,6 +6202,9 @@ function i18nData() {
 }
 function setLang(l) {
   LANG = l === 'en' ? 'en' : 'ru'; pref('mz3-lang', LANG);
+  langApply();
+}
+function langApply() {
   i18nData(); i18nStatic(); newsLabel(); renderSett(); renderTools(); renderMenu();
   if (ui.running) render();
 }
@@ -6280,6 +6293,19 @@ ui.obj = pref('mz3-obj') === 'cit' ? 'cit' : 'kill';
 $('ri-g').innerHTML = ICONS.gold; $('ri-w').innerHTML = ICONS.lumber; $('ri-i').innerHTML = ICONS.tunnel;
 LANG = pref('mz3-lang') || (LANG_AUTO ? langDetect() : 'ru'); if (LANG !== 'en') LANG = 'ru';
 i18nData(); i18nStatic();
+if (YAN) {
+  document.body.classList.add('yan');
+  ['fbb', 'm-fb', 'm-pvp', 's-stat'].forEach(function (k) { $(k).hidden = true; });
+  document.addEventListener('contextmenu', function (e) { if (!(e.target.closest && e.target.closest('input, textarea'))) e.preventDefault(); });
+}
+/* sound stops while the page is hidden (and, on Yandex Games, while the game frame has lost focus) */
+ui.away = false;
+function audioAway(a) {
+  ui.away = a;
+  try { if (ui.ac) { if (a) ui.ac.suspend(); else if (ui.ac.state === 'suspended') ui.ac.resume(); } } catch (e) {}
+}
+document.addEventListener('visibilitychange', function () { audioAway(document.hidden); });
+if (YAN) { window.addEventListener('blur', function () { audioAway(true); }); window.addEventListener('focus', function () { if (!document.hidden) audioAway(false); }); }
 G = newGame('human', 'orc');
 selectCell(ownCities(G, 'p')[0].cell);
 renderTools();
@@ -6289,12 +6315,26 @@ cheatShow();
 try { var nd = $('news'); newsLabel(); nd.addEventListener('toggle', function () { if (nd.open) { pref('mz3-seen', NEWS_VER); newsLabel(); } }); } catch (e) {}
 (function () {
   var m = /[#&]pvp=([\w-]+)/.exec(location.hash || '');
-  if (m) { netLoad(function () {}, function () {}); net.hostId = m[1]; $('modes').hidden = true; $('obj').hidden = true; $('menu').hidden = true; $('join').hidden = false; }
+  if (m && !YAN) { netLoad(function () {}, function () {}); net.hostId = m[1]; $('modes').hidden = true; $('obj').hidden = true; $('menu').hidden = true; $('join').hidden = false; }
 })();
 setInterval(frame, 100);
+/* Yandex Games SDK: loaded from the platform's own /sdk.js; the language follows the Yandex interface unless chosen in the settings */
+if (YAN) (function () {
+  var s = document.createElement('script');
+  s.src = '/sdk.js'; s.async = true;
+  s.onload = function () {
+    if (!window.YaGames) return;
+    YaGames.init().then(function (sdk) {
+      ysdk = sdk;
+      try { var l = langPick(sdk.environment.i18n.lang); if (!pref('mz3-lang') && l !== LANG) { LANG = l; langApply(); } } catch (e) {}
+      try { if (sdk.features.LoadingAPI) sdk.features.LoadingAPI.ready(); } catch (e) {}
+    }).catch(function () {});
+  };
+  document.body.append(s);
+})();
 </script>
 <script>
-if ("serviceWorker" in navigator && typeof ITCH !== "undefined" && ITCH) { navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }).catch(function () {}); }
+if ("serviceWorker" in navigator && ((typeof ITCH !== "undefined" && ITCH) || (typeof YAN !== "undefined" && YAN))) { navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }).catch(function () {}); }
 else if ("serviceWorker" in navigator) window.addEventListener("load", function () {
   var had = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js").then(function (reg) {
