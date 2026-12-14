@@ -6291,6 +6291,8 @@ mus.on = pref('mz3-mus') !== '0'; ui.sound = pref('mz3-snd') !== '0'; ui.hints =
 ui.play = pref('mz3-play'); if (['duel', 'ally', 'ffa'].indexOf(ui.play) < 0) ui.play = 'duel';
 ui.obj = pref('mz3-obj') === 'cit' ? 'cit' : 'kill';
 $('ri-g').innerHTML = ICONS.gold; $('ri-w').innerHTML = ICONS.lumber; $('ri-i').innerHTML = ICONS.tunnel;
+/* Yandex Games: the game is listed as «Малые земли» in every language, so the title stays Russian there */
+if (YAN) { I18N.en['Малые земли'] = 'Малые земли'; I18N.en['Впервые в Малых землях?'] = 'New to the game?'; }
 LANG = pref('mz3-lang') || (LANG_AUTO ? langDetect() : 'ru'); if (LANG !== 'en') LANG = 'ru';
 i18nData(); i18nStatic();
 if (YAN) {
