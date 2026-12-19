@@ -597,6 +597,7 @@ body.rbg .stick { background: color-mix(in srgb, var(--bg) 55%, transparent); -w
     <details id="news">
       <summary>Что нового</summary>
       <ul>
+        <li>«Ночь волков»: после первой волны вождь объясняет, что полководцы идут только на столицу, и подсказка помогает поставить второй город для обороны.</li>
         <li>Короткое обучение: «Первые шаги» теперь показывают только хозяйство и первые бои, а герой, исследования, кузница, всадники и владения переехали во вторую миссию «Дозор на границе», тоже с подсказками по шагам. Первый полководец там слабее и выходит только после найма героя.</li>
         <li>Английский язык: игра целиком переведена, включая кампанию и обучение. Язык выбирается по телефону, переключатель в настройках.</li>
         <li>Новое обучение: первая миссия кампании теперь из трёх глав. Она показывает хозяйство, улучшение крепости, найм героя, исследования, кузницу и всадников, захват владения, основание второго города и бой с боссом, за которого герой точно получает предмет. Новичкам главное меню советует начать с неё.</li>
@@ -1817,6 +1818,11 @@ I18N.en = {
   "Кузница улучшает воинов.": "The forge upgrades warriors.",
   "В конюшне набирают всадников, самых сильных воинов.": "The stable trains cavalry, your strongest warriors.",
   "Короткое обучение: «Первые шаги» теперь показывают только хозяйство и первые бои, а герой, исследования, кузница, всадники и владения переехали во вторую миссию «Дозор на границе», тоже с подсказками по шагам. Первый полководец там слабее и выходит только после найма героя.": "A shorter tutorial: “First Steps” now covers only the economy and your first fights, while the hero, research, the forge, cavalry and holdings moved to the second mission, “Border Watch”, also with step-by-step hints. The first warlord there is weaker and sets out only after you hire a hero.",
+  "«Ночь волков»: после первой волны вождь объясняет, что полководцы идут только на столицу, и подсказка помогает поставить второй город для обороны.": "“Night of Wolves”: after the first wave the chieftain explains that warlords go only for the capital, and a hint helps you found a second city to support the defence.",
+  "Полководцы идут только на столицу, другие города не трогают": "Warlords go only for the capital and leave other cities alone",
+  "Раненый Зуб-Гор: «Безымянных тянет кровь вождя. Они идут только на столицу, а наши деревни не тронут. Ставьте второй город: его дерево и железо пойдут на оборону».": "The wounded Zub-Gor: “The nameless are drawn by the chieftain’s blood. They go only for the capital and won’t touch our villages. Build a second city: its wood and iron will go to the defence.”",
+  "Основайте второй город: нажмите на подсвеченную свободную клетку. Полководцы его не тронут, а его ресурсы пойдут на оборону столицы.": "Found a second city: tap the highlighted free cell. Warlords won’t touch it, and its resources will go to the capital’s defence.",
+  "Полководец в пути: держите воинов в столице. ": "A warlord is on the way: keep your warriors in the capital. ",
   "Город растёт": "The city grows",
   "». ": "”. ",
   "Полководец и поход": "The warlord and the march",
@@ -2655,8 +2661,8 @@ var MISSIONS = [
   { id: 'wolves', name: 'Ночь волков', race: 'orc', foe: 'human', mode: 'duel', diff: 'normal', goal: 'survive', survive: 900,
     story: 'Вождь орков Зуб-Гор ранен, и его народ остался без головы. Ночью из тьмы поднялись безымянные полководцы, тени павших армий Старой войны, и идут к столицам одну за другой. Кто их будит, никто не знает. Нужно дожить до рассвета.',
     goalText: 'Продержаться 15 минут и отбить последнего полководца.',
-    cond: ['Полководцы приходят примерно каждые 3 минуты', 'Первый выходит через 1,5 минуты', 'Последний полководец ночи сильнее остальных', 'Победа, когда он отбит, а столица стоит'],
-    opts: { hero: 'urga', bossFirst: 90, bossGap: 110, lastBoss: 1.15, soft: 0.9, res: { g: 300, w: 300, i: 80 } }, star: { t: 'cities', c2: 2, c3: 3 },
+    cond: ['Полководцы приходят примерно каждые 3 минуты', 'Первый выходит через 1,5 минуты', 'Полководцы идут только на столицу, другие города не трогают', 'Последний полководец ночи сильнее остальных', 'Победа, когда он отбит, а столица стоит'],
+    opts: { hero: 'urga', foundMsg: 'Раненый Зуб-Гор: «Безымянных тянет кровь вождя. Они идут только на столицу, а наши деревни не тронут. Ставьте второй город: его дерево и железо пойдут на оборону».', bossFirst: 90, bossGap: 110, lastBoss: 1.15, soft: 0.9, res: { g: 300, w: 300, i: 80 } }, star: { t: 'cities', c2: 2, c3: 3 },
     win: 'Рассвет. Безымянные растаяли, будто их и не было. Зуб-Гор шепчет: «Они шли из центра. Там что-то проснулось».' },
   { id: 'forest', name: 'Лесной союз', race: 'elf', foe: 'human', foe2: 'orc', mode: 'ally', diff: 'easy', goal: 'kill',
     story: 'Эльфы Старого леса давно слышат шёпот из-под земли. Люди и орки, ослеплённые слухами о силе Цитадели, заключили союз и идут на лес, чтобы пройти к ней. Эльфам придётся остановить обоих: только так вести дойдут до тех, кто ещё слушает.',
@@ -2769,7 +2775,7 @@ function newGame(pr, er, diff, mode, fr, cit, mis) {
   if (g.cit) addLair(g, idx(2, 2), 'citadel', (mis && mis.opts && mis.opts.citP0) || CIT.P0).cit = true; else addLair(g, idx(2, 2), 'ruins', 16);
   if (mis) {
     var o = mis.opts || {};
-    g.mission = { id: mis.id, i: MISSIONS.indexOf(mis), goal: mis.goal, survive: mis.survive || 0, lastBoss: (mis.opts && mis.opts.lastBoss) || 0, lastMsg: (mis.opts && mis.opts.lastMsg) || '', soft: (mis.opts && mis.opts.soft) || 1, bossSoft: (mis.opts && mis.opts.bossSoft) || 0, bossMsg: (mis.opts && mis.opts.bossMsg) || '', tut2: !!(mis.opts && mis.opts.tut2) };
+    g.mission = { id: mis.id, i: MISSIONS.indexOf(mis), goal: mis.goal, survive: mis.survive || 0, lastBoss: (mis.opts && mis.opts.lastBoss) || 0, lastMsg: (mis.opts && mis.opts.lastMsg) || '', soft: (mis.opts && mis.opts.soft) || 1, bossSoft: (mis.opts && mis.opts.bossSoft) || 0, bossMsg: (mis.opts && mis.opts.bossMsg) || '', foundMsg: (mis.opts && mis.opts.foundMsg) || '', tut2: !!(mis.opts && mis.opts.tut2) };
     if (o.res) g.res.p = { g: o.res.g, w: o.res.w, i: o.res.i };
     if (o.bossFirst !== undefined) g.nextBoss = o.bossFirst;
     if (o.bossGap) g.bossGap = o.bossGap;
@@ -3433,6 +3439,8 @@ function updateBosses(g, dt) {
     var hh = g.hero[b.side];
     if (hh.st === 'idle' && hh.city === cap.id) addXp(g, b.side, 60);
     grantArt(g, b.side);
+    /* «Ночь волков»: after the first beaten wave the chieftain explains that warlords ignore other cities */
+    if (b.side === 'p' && g.mission && g.mission.foundMsg && !g.mission.foundShown) { g.mission.foundShown = 1; ev(g, 'p', T(g.mission.foundMsg)); }
     ev(g, b.side, (b.side === 'p' ? T('Вы отбили полководца ') : T('Противник отбил полководца ')) + b.name + (b.side === 'p' ? '! ' + lootText(loot) : ''));
   });
   g.bosses = g.bosses.filter(function (b) { return !b.dead; });
@@ -3706,7 +3714,7 @@ var ICONS = {
   citadel: '<path d="M3 21V10l2.5 2V7L8 9V4l4 3 4-3v5l2.5-2v5l2.5-2v11zM9.5 21v-4a2.5 2.5 0 0 1 5 0v4"/><path d="M9 12.5l2 1.4M15 12.5l-2 1.4"/><circle cx="12" cy="9.5" r="1" fill="currentColor"/>'
 };
 var G = null;
-var NEWS_VER = '7.1';
+var NEWS_VER = '7.2';
 var ui = { flags: {}, diff: 'normal', sound: true, hints: true, sent: 0, seen: {}, lastSave: 0, sel: null, tab: 'build', frac: 1, speed: 2, log: [], dirty: true, pressing: false, lastFull: 0, running: false, last: 0, shownOver: false, mode: null, hero: true };
 
 function $(id) { return document.getElementById(id); }
@@ -5173,8 +5181,19 @@ function tutStep() {
   var v = (m.tut2 && tutBossView(cap)) || st.view(cap);
   return { cap: cap, v: v, n: s + 1, ch: ch, len: list.length, chName: T(L.ch[ch]) };
 }
+/* «Ночь волков»: after the chief's word, a one-step hint to found a second city (warlords march almost nonstop here, so it reminds to keep the troops home) */
+function foundTip() {
+  var m = G && G.mission;
+  if (!m || !m.foundShown || G.over || G.cities.some(function (x) { return x.side === 'p' && !x.cap; })) return null;
+  var c = capitalOf(G, 'p'); if (!c) return null;
+  if (c.job && c.job.kind === 'found') return null;
+  if (G.cities.some(function (x) { return x.side === 'p' && !x.ready; })) return null;
+  var i = tutFoundCell(c), pre = bossFor(G, 'p') ? T('Полководец в пути: держите воинов в столице. ') : ''; if (i < 0) return null;
+  if (ui.sel !== i) return { text: pre + T('Основайте второй город: нажмите на подсвеченную свободную клетку. Полководцы его не тронут, а его ресурсы пойдут на оборону столицы.'), hl: [tutCell(i)] };
+  return { text: pre + T('Нажмите «Основать город». Новый город растёт до 2 уровня, у него свои здания и войска. Всего можно держать ') + MAX_CITIES + T(' города.'), hl: ['[data-act="found"]'] };
+}
 function renderHint() {
-  var el = $('hint'), t, tut = G && G.mission && ((G.mission.goal === 'tut' && G.mission.tutV === 2) || G.mission.tut2) && !G.over ? tutStep() : null;
+  var el = $('hint'), t, ft = null, tut = G && G.mission && ((G.mission.goal === 'tut' && G.mission.tutV === 2) || G.mission.tut2) && !G.over ? tutStep() : null;
   document.querySelectorAll('.hl').forEach(function (x) { x.classList.remove('hl'); });
   if (tut) {
     var need = false;
@@ -5182,6 +5201,11 @@ function renderHint() {
     t = T('Глава ') + tut.ch + ' · ' + tut.chName + T(' · шаг ') + tut.n + T(' из ') + tut.len + '. ' + tut.v.text;
     if (need) { t += T(' Ресурсов пока не хватает: подождите или обменяйте лишнее на рынке (кнопка «Обмен»).'); var ex = $('exch'); if (ex) ex.classList.add('hl'); }
     if (tut.v.wait || need) { var sp = document.querySelector('[data-speed="4"]'); if (sp) sp.classList.add('hl'); }
+    el.classList.add('tut');
+  } else if ((ft = foundTip())) {
+    var nd = false;
+    ft.hl.forEach(function (sel) { var f = document.querySelector(sel); if (f) { f.classList.add('hl'); if (f.hasAttribute('data-need')) nd = true; } });
+    t = ft.text + (nd ? T(' Ресурсов пока не хватает: подождите или обменяйте лишнее на рынке (кнопка «Обмен»).') : '');
     el.classList.add('tut');
   } else { t = ui.hints ? hintText() : ''; el.classList.remove('tut'); }
   el.hidden = !t;
