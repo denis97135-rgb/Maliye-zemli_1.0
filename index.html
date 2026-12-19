@@ -582,7 +582,7 @@ body.rbg .stick { background: color-mix(in srgb, var(--bg) 55%, transparent); -w
     <h2>Малые земли</h2>
     <p>Стратегия на пять на пять клеток: стройте, набирайте воинов и отбивайтесь от полководцев.</p>
     <button class="btn wide primary" id="cont" type="button" hidden>Продолжить сохранённую партию</button>
-    <div class="inst" id="tuttip" hidden><div><strong>Впервые в Малых землях?</strong><span>Пройдите первую миссию кампании, «Первые шаги»: за несколько минут она покажет все механики — хозяйство, крепость, героя, кузницу, владения и бой с боссом.</span></div><button class="btn primary" id="tuttip-go" type="button">Обучение</button><button class="inst-x" id="tuttip-x" type="button" aria-label="Не показывать">×</button></div>
+    <div class="inst" id="tuttip" hidden><div><strong>Впервые в Малых землях?</strong><span>Пройдите первые миссии кампании: «Первые шаги» за несколько минут покажут хозяйство и первые бои, а «Дозор на границе» — героя, кузницу, всадников и полководцев.</span></div><button class="btn primary" id="tuttip-go" type="button">Обучение</button><button class="inst-x" id="tuttip-x" type="button" aria-label="Не показывать">×</button></div>
     <div class="inst" id="inst" hidden><div><strong>Установить приложение</strong><span id="inst-t">Игра откроется со значка на весь экран и будет работать без интернета.</span></div><button class="btn primary" id="inst-go" type="button">Установить</button><button class="inst-x" id="inst-x" type="button" aria-label="Не сейчас">×</button></div>
     <div class="races">
       <button class="race" type="button" id="m-camp"><strong>Кампания</strong><span id="m-camp-s">10 миссий: обучение, путь к Цитадели и поход за Копьём.</span></button>
@@ -597,6 +597,7 @@ body.rbg .stick { background: color-mix(in srgb, var(--bg) 55%, transparent); -w
     <details id="news">
       <summary>Что нового</summary>
       <ul>
+        <li>Короткое обучение: «Первые шаги» теперь показывают только хозяйство и первые бои, а герой, исследования, кузница, всадники и владения переехали во вторую миссию «Дозор на границе», тоже с подсказками по шагам. Первый полководец там слабее и выходит только после найма героя.</li>
         <li>Английский язык: игра целиком переведена, включая кампанию и обучение. Язык выбирается по телефону, переключатель в настройках.</li>
         <li>Новое обучение: первая миссия кампании теперь из трёх глав. Она показывает хозяйство, улучшение крепости, найм героя, исследования, кузницу и всадников, захват владения, основание второго города и бой с боссом, за которого герой точно получает предмет. Новичкам главное меню советует начать с неё.</li>
         <li>Исследования с уровнями: «Торговые пути», «Инструменты» и «Кованые доспехи» теперь можно улучшать до 3 уровня. Новые исследования: «Зодчество» ускоряет стройку, «Сборные пункты» увеличивают очередь найма до 50 воинов.</li>
@@ -865,7 +866,7 @@ I18N.en = {
   'Стратегия на пять на пять клеток: стройте, набирайте воинов и отбивайтесь от полководцев.': 'A strategy game on a five-by-five map: build, raise troops and fight off the warlords.',
   'Продолжить сохранённую партию': 'Continue saved game',
   'Впервые в Малых землях?': 'New to the Small Lands?',
-  'Пройдите первую миссию кампании, «Первые шаги»: за несколько минут она покажет все механики — хозяйство, крепость, героя, кузницу, владения и бой с боссом.': 'Play the first campaign mission, “First Steps”: in a few minutes it shows every mechanic — economy, keep, hero, forge, holdings and a boss fight.',
+  'Пройдите первые миссии кампании: «Первые шаги» за несколько минут покажут хозяйство и первые бои, а «Дозор на границе» — героя, кузницу, всадников и полководцев.': 'Play the first campaign missions: in a few minutes “First Steps” shows the economy and your first fights, and “Border Watch” the hero, the forge, cavalry and warlords.',
   'Обучение': 'Tutorial',
   'Не показывать': 'Don’t show again',
   'Установить приложение': 'Install the app',
@@ -1815,6 +1816,37 @@ I18N.en = {
   "Улучшите город до 3 уровня: только в таком городе можно нанять героя.": "Upgrade the city to level 3: only such a city can hire a hero.",
   "Кузница улучшает воинов.": "The forge upgrades warriors.",
   "В конюшне набирают всадников, самых сильных воинов.": "The stable trains cavalry, your strongest warriors.",
+  "Короткое обучение: «Первые шаги» теперь показывают только хозяйство и первые бои, а герой, исследования, кузница, всадники и владения переехали во вторую миссию «Дозор на границе», тоже с подсказками по шагам. Первый полководец там слабее и выходит только после найма героя.": "A shorter tutorial: “First Steps” now covers only the economy and your first fights, while the hero, research, the forge, cavalry and holdings moved to the second mission, “Border Watch”, also with step-by-step hints. The first warlord there is weaker and sets out only after you hire a hero.",
+  "Город растёт": "The city grows",
+  "». ": "”. ",
+  "Полководец и поход": "The warlord and the march",
+  "Малые земли остались от великого материка, расколотого Старой войной. Здесь три народа и одна заповедь: пока стоят стены, живёт и страна. Этой осенью у самой столицы появились звериные логова, которых раньше не было. Старый маршал Хэльвар ведёт вас к карте: «Сначала хозяйство, потом войско, потом поход».": "The Small Lands are what remains of a great mainland split by the Old War. Three peoples live here under one rule: as long as the walls stand, the land lives. This autumn beast lairs appeared right by the capital, where there had never been any. Old Marshal Helvar leads you to the map: “First the economy, then the army, then the march.”",
+  "Наладить хозяйство и разорить два звериных логова возле столицы.": "Set up the economy and clear two beast lairs near the capital.",
+  "Глава 1: хозяйство и первые воины. Глава 2: город растёт, второе логово": "Chapter 1: the economy and your first warriors. Chapter 2: the city grows, the second lair",
+  "Подсказки подсвечивают нужные кнопки, по ходу обучения маршал присылает обоз": "Hints highlight the buttons you need, and the marshal sends a supply train along the way",
+  "Герой, кузница и всадники ждут в следующей миссии": "The hero, the forge and cavalry wait in the next mission",
+  "Логова разорены. Маршал разглядывает следы: «Звери пришли не сами, их что-то гонит из центра земель. Готовьте крепость: скоро придёт беда пострашнее».": "The lairs are cleared. The marshal studies the tracks: “The beasts didn’t come on their own — something is driving them from the heart of the land. Ready the keep: a worse trouble is coming.”",
+  "Звери ушли, но на границе неспокойно. Орки Грок-Хара тревожат дозоры, а разведчики принесли из ущелья чёрный чешуйчатый осколок, холодный даже на солнце. Маршал Хэльвар готовит войско: нужны герой, кузница и всадники. Приказ короля прост: разрушить орочью столицу, пока она не собрала войско.": "The beasts are gone, but the border is restless. Grok-Har’s orcs harass the patrols, and scouts have brought a black scaly shard from the gorge, cold even in the sun. Marshal Helvar is readying the army: it needs a hero, a forge and cavalry. The king’s order is simple: destroy the orc capital before it gathers an army.",
+  "Продолжение обучения: подсказки ведут по шагам": "The tutorial continues: hints guide you step by step",
+  "Столица уже 2 уровня, хозяйство и казармы построены": "Your capital is already level 2, with the economy and barracks built",
+  "Первый нейтральный полководец выйдет только после найма героя, и он ослаблен": "The first neutral warlord sets out only after you hire a hero, and he is weakened",
+  "Маршал Хэльвар: «Это безымянный полководец, тень армий Старой войны. Этот ещё слаб, но за ним придут сильнее. Держите воинов дома, и столица отобьётся».": "Marshal Helvar: “That is a nameless warlord, a shadow of the Old War’s armies. This one is still weak, but stronger ones will follow. Keep your warriors home and the capital will hold.”",
+  "К столице идёт полководец ": "A warlord is marching on your capital: ",
+  ", сила ": ", strength ",
+  ". Защита столицы сейчас ": ". Your capital’s defence is now ",
+  "Этого хватит: оставьте воинов дома, и столица отобьётся сама. Герой в городе получит опыт, а за победу ещё и предмет.": "That’s enough: keep your warriors home and the capital will beat him off by itself. A hero in the city gains experience, and the victory also brings an item.",
+  "Защиты не хватает: верните армию домой и наберите ещё воинов, пока полководец в пути.": "The defence is not enough: bring your army home and train more warriors while the warlord is on his way.",
+  "Пока у орков есть другие города, столицу не разрушить. Сначала разрушьте ": "While the orcs have other cities, their capital can’t be destroyed. First destroy ",
+  "Армия в пути. Подождите исхода боя, время можно ускорить кнопкой 4×.": "The army is on its way. Wait for the battle — you can speed time up with the 4× button.",
+  "Защита ": "The defence of ",
+  " около ": " is about ",
+  ", а сила вашей армии около ": ", and your army’s strength is about ",
+  ". Наберите ещё улучшенных копейщиков и всадников, изучайте исследования. Совет: второй город на свободной клетке рядом даёт больше ресурсов и воинов.": ". Train more upgraded spearmen and cavalry, and keep researching. Tip: a second city on a free cell nearby gives more resources and warriors.",
+  "Армии хватает. Нажмите на подсвеченный город орков.": "Your army is strong enough. Tap the highlighted orc city.",
+  "Выберите «Разрушить»: «Грабёж» только забирает добычу, а город остаётся.": "Choose “Raze”: “Raid” only takes loot and the city stays.",
+  "Прогноз в окне похода показывает «Победа». Отправьте армию кнопкой «В бой · в поход».": "The march forecast says “Victory”. Send the army with the “Attack · march” button.",
+  "Скоро к столице выйдет нейтральный полководец. Пока он не пришёл, наберите ещё воинов и держите их дома: столицу защищают воины, которые в ней стоят.": "A neutral warlord will soon set out for your capital. Until he comes, train more warriors and keep them home: the capital is defended by the warriors inside it.",
+  "Полководец отбит, а герой получил предмет. Откройте «Снаряжение» героя: там видно, что надето и какой бонус даёт.": "The warlord is beaten off and the hero got an item. Open the hero’s “Equipment”: it shows what is worn and what bonus it gives.",
   "Крепость и герой": "Keep and hero",
   "Сильная армия": "A strong army",
   "<div class=\"sec\">Запустить миссию кампании (без прогресса)</div>": "<div class=\"sec\">Launch a campaign mission (no progress)</div>",
@@ -2591,13 +2623,13 @@ function mkCity(g, side, cell, cap, ready) {
   return c;
 }
 /* tutorial: the marshal sends a supply train at certain steps (once each); keyed by step index, given after a big purchase so the storage cap does not eat it */
-var TUT_GIFT = { 7: { g: 300, w: 400, i: 150 }, 12: { g: 300, w: 300, i: 200 } };
+var TUT_GIFT = { 7: { g: 200, w: 250, i: 60 } }, TUT2_GIFT = { 1: { g: 300, w: 400, i: 150 }, 4: { g: 300, w: 300, i: 200 } };
 function tutGift(g, k) {
-  var m = g.mission; if (!m || !TUT_GIFT[k]) return null;
+  var m = g.mission, GT = m && m.tut2 ? TUT2_GIFT : TUT_GIFT; if (!m || !GT[k]) return null;
   m.tutGift = m.tutGift && typeof m.tutGift === 'object' ? m.tutGift : {};
   if (m.tutGift[k]) return null;
-  m.tutGift[k] = 1; addRes(g, 'p', TUT_GIFT[k]);
-  return TUT_GIFT[k];
+  m.tutGift[k] = 1; addRes(g, 'p', GT[k]);
+  return GT[k];
 }
 function addLair(g, cell, type, P) {
   var l = { id: g.nid++, cell: cell, type: type, P: P, P0: P };
@@ -2608,16 +2640,17 @@ function mkHero(kind) { var b = []; for (var i = 0; i < BAG_SIZE; i++) b.push(nu
 /* ---- campaign ---- */
 var MISSIONS = [
   { id: 'tut', name: 'Первые шаги', race: 'human', foe: 'orc', mode: 'duel', diff: 'easy', goal: 'tut', tut: true,
-    story: 'Малые земли остались от великого материка, расколотого Старой войной. Здесь три народа и одна заповедь: пока стоят стены, живёт и страна. Старый маршал Хэльвар ведёт вас к карте: «Сначала хозяйство, потом войско, потом поход».',
-    goalText: 'Пройти три главы обучения и разорить три логова зверей возле столицы.',
-    cond: ['Враг мирный и не нападает', 'Нейтральных полководцев нет', 'Глава 1: хозяйство и первые воины. Глава 2: улучшение крепости, герой и исследования. Глава 3: кузница, всадники, владение и второй город', 'Последнее логово охраняет босс: за победу герой точно получит предмет', 'Подсказки подсвечивают нужные кнопки, по ходу обучения маршал дважды присылает обоз'],
-    opts: { hero: 'anselm', passive: true, noBoss: true, res: { g: 500, w: 500, i: 150 }, tutP: [4, 22, 50], tutBoss: 0.25 }, star: { t: 'none' },
-    win: 'Логова разорены, а трофей босса уже у героя. Маршал кивает: «Теперь вы умеете главное. Но звери пришли не сами: что-то гонит их из центра земель».' },
+    story: 'Малые земли остались от великого материка, расколотого Старой войной. Здесь три народа и одна заповедь: пока стоят стены, живёт и страна. Этой осенью у самой столицы появились звериные логова, которых раньше не было. Старый маршал Хэльвар ведёт вас к карте: «Сначала хозяйство, потом войско, потом поход».',
+    goalText: 'Наладить хозяйство и разорить два звериных логова возле столицы.',
+    cond: ['Враг мирный и не нападает', 'Нейтральных полководцев нет', 'Глава 1: хозяйство и первые воины. Глава 2: город растёт, второе логово', 'Подсказки подсвечивают нужные кнопки, по ходу обучения маршал присылает обоз', 'Герой, кузница и всадники ждут в следующей миссии'],
+    opts: { hero: 'anselm', passive: true, noBoss: true, res: { g: 500, w: 500, i: 150 }, tutP: [4, 12] }, star: { t: 'none' },
+    win: 'Логова разорены. Маршал разглядывает следы: «Звери пришли не сами, их что-то гонит из центра земель. Готовьте крепость: скоро придёт беда пострашнее».' },
   { id: 'watch', name: 'Дозор на границе', race: 'human', foe: 'orc', mode: 'duel', diff: 'easy', goal: 'kill',
-    story: 'Орки Грок-Хара тревожат границу, и король ждёт беды. Разведчики принесли из ущелья чёрный чешуйчатый осколок, холодный даже на солнце. Приказ короля прост: разрушить орочью столицу, пока она не собрала войско.',
+    story: 'Звери ушли, но на границе неспокойно. Орки Грок-Хара тревожат дозоры, а разведчики принесли из ущелья чёрный чешуйчатый осколок, холодный даже на солнце. Маршал Хэльвар готовит войско: нужны герой, кузница и всадники. Приказ короля прост: разрушить орочью столицу, пока она не собрала войско.',
     goalText: 'Разрушить столицу орков.',
-    cond: ['Первый полководец придёт только через 8 минут', 'Орки играют слабо'],
-    opts: { hero: 'vane', bossFirst: 480, bossGap: 420, soft: 0.8 }, star: { t: 'time', t2: 1800, t3: 1200 },
+    cond: ['Продолжение обучения: подсказки ведут по шагам', 'Столица уже 2 уровня, хозяйство и казармы построены', 'Первый нейтральный полководец выйдет только после найма героя, и он ослаблен', 'Орки играют слабо'],
+    opts: { hero: 'vane', tut2: true, bossFirst: 1e9, bossGap: 600, bossSoft: 0.5, soft: 0.8, res: { g: 450, w: 450, i: 220 }, start: { lvl: 2, b: { saw: 1, mkt: 1, mine: 1, barr: 1 }, sp: 14 },
+      bossMsg: 'Маршал Хэльвар: «Это безымянный полководец, тень армий Старой войны. Этот ещё слаб, но за ним придут сильнее. Держите воинов дома, и столица отобьётся».' }, star: { t: 'time', t2: 3000, t3: 2100 },
     win: 'Столица орков пала. В трофеях нашли карту с кругом посреди земель и подписью «Цитадель». Орки признались: осколки им подбросили.' },
   { id: 'wolves', name: 'Ночь волков', race: 'orc', foe: 'human', mode: 'duel', diff: 'normal', goal: 'survive', survive: 900,
     story: 'Вождь орков Зуб-Гор ранен, и его народ остался без головы. Ночью из тьмы поднялись безымянные полководцы, тени павших армий Старой войны, и идут к столицам одну за другой. Кто их будит, никто не знает. Нужно дожить до рассвета.',
@@ -2703,6 +2736,8 @@ function missionStars(g) {
 function missionCheck(g) {
   var m = g.mission;
   if (!m || g.over) return;
+  /* second tutorial mission: the first warlord sets out about 2.5 minutes after the hero is hired */
+  if (m.tut2 && !m.bossArm && (g.hero.p.st !== 'none' || g.hero.p.job)) { m.bossArm = 1; g.nextBoss = 150; }
   if (m.goal === 'survive' && g.t >= m.survive) {
     /* lastBoss missions: no new warlords after the deadline, the win comes once the last one marching on you is beaten */
     if (m.lastBoss) { g.noBoss = true; if (g.bosses.some(function (b) { return b.side === 'p' && !b.dead; })) return; }
@@ -2734,12 +2769,14 @@ function newGame(pr, er, diff, mode, fr, cit, mis) {
   if (g.cit) addLair(g, idx(2, 2), 'citadel', (mis && mis.opts && mis.opts.citP0) || CIT.P0).cit = true; else addLair(g, idx(2, 2), 'ruins', 16);
   if (mis) {
     var o = mis.opts || {};
-    g.mission = { id: mis.id, i: MISSIONS.indexOf(mis), goal: mis.goal, survive: mis.survive || 0, lastBoss: (mis.opts && mis.opts.lastBoss) || 0, lastMsg: (mis.opts && mis.opts.lastMsg) || '', soft: (mis.opts && mis.opts.soft) || 1 };
+    g.mission = { id: mis.id, i: MISSIONS.indexOf(mis), goal: mis.goal, survive: mis.survive || 0, lastBoss: (mis.opts && mis.opts.lastBoss) || 0, lastMsg: (mis.opts && mis.opts.lastMsg) || '', soft: (mis.opts && mis.opts.soft) || 1, bossSoft: (mis.opts && mis.opts.bossSoft) || 0, bossMsg: (mis.opts && mis.opts.bossMsg) || '', tut2: !!(mis.opts && mis.opts.tut2) };
     if (o.res) g.res.p = { g: o.res.g, w: o.res.w, i: o.res.i };
     if (o.bossFirst !== undefined) g.nextBoss = o.bossFirst;
     if (o.bossGap) g.bossGap = o.bossGap;
     if (o.noBoss) g.noBoss = true;
     if (o.passive) g.passive = true;
+    /* second tutorial mission: the capital starts at level 2 with the first chapter's buildings and some spearmen */
+    if (o.start) { var sc = capitalOf(g, 'p'); sc.lvl = o.start.lvl || 1; Object.keys(o.start.b || {}).forEach(function (k) { sc.b[k] = o.start.b[k]; }); sc.g.sp = o.start.sp || sc.g.sp; sc.pos = {}; ensurePos(sc); }
     if (o.citRate) g.citRate = o.citRate;
     if (o.denP) g.lairs.forEach(function (l) { if (l.type === 'den') l.P = o.denP; });
     /* tutorial: three lairs within 3 cells of the capital, each stronger than the last; all three must fall */
@@ -3345,7 +3382,7 @@ function capDefense(g, cap) { return calc(g, { side: other(cap.side), u: emptyU(
 var BOSS_LATE = { from: 5, mul: 1.15, step: 0.13 };
 function bossLate(w) { return w >= BOSS_LATE.from ? BOSS_LATE.mul + BOSS_LATE.step * (w - BOSS_LATE.from) : 1; }
 /* early campaign missions are softer for newcomers: mission.soft scales warlords on the player and boss lairs */
-function bossPower(g, t, side, wave) { return (29 + 0.12 * t) * (side === 'p' ? DIFFS[g.diffId].boss * ((g.mission && g.mission.soft) || 1) : 1) * bossLate(wave || g.bossWave); }
+function bossPower(g, t, side, wave) { return (29 + 0.12 * t) * (side === 'p' ? DIFFS[g.diffId].boss * ((g.mission && (g.mission.bossSoft || g.mission.soft)) || 1) : 1) * bossLate(wave || g.bossWave); }
 function spawnBosses(g, only) {
   g.bossWave++;
   g.sides.forEach(function (side, k) {
@@ -3362,6 +3399,7 @@ function spawnBosses(g, only) {
     var nm = BOSS_NAMES[(g.bossWave * 2 + k) % BOSS_NAMES.length], ms = g.mission;
     var last = ms && ms.lastBoss && ms.survive && g.t + Math.max(g.bossGap || 0, BOSS_T) >= ms.survive;
     if (last) { P = Math.round(P * ms.lastBoss * 10) / 10; if (side === 'p') ev(g, side, ms.lastMsg || T('Это последний полководец ночи, и он сильнее прежних. Отбейте его, и рассвет ваш.')); }
+    if (side === 'p' && ms && ms.bossMsg && !ms.bossMsgShown) { ms.bossMsgShown = 1; ev(g, 'p', T(ms.bossMsg)); }
     g.bosses.push({ id: g.nid++, side: side, name: nm, ax: cx(cell), ay: cy(cell), bx: cx(cap.cell), by: cy(cap.cell), total: BOSS_T, left: BOSS_T, P: P, P0: P, last: !!last });
     ev(g, side, (side === 'p' ? T('Нейтральный полководец ') : T('К противнику идёт нейтральный полководец ')) + nm + (side === 'p' ? T(' идёт на вашу столицу! Сила ') + Math.round(P) : T(' (сила ') + Math.round(P) + ')'));
   });
@@ -3668,7 +3706,7 @@ var ICONS = {
   citadel: '<path d="M3 21V10l2.5 2V7L8 9V4l4 3 4-3v5l2.5-2v5l2.5-2v11zM9.5 21v-4a2.5 2.5 0 0 1 5 0v4"/><path d="M9 12.5l2 1.4M15 12.5l-2 1.4"/><circle cx="12" cy="9.5" r="1" fill="currentColor"/>'
 };
 var G = null;
-var NEWS_VER = '7.0';
+var NEWS_VER = '7.1';
 var ui = { flags: {}, diff: 'normal', sound: true, hints: true, sent: 0, seen: {}, lastSave: 0, sel: null, tab: 'build', frac: 1, speed: 2, log: [], dirty: true, pressing: false, lastFull: 0, running: false, last: 0, shownOver: false, mode: null, hero: true };
 
 function $(id) { return document.getElementById(id); }
@@ -4472,7 +4510,7 @@ function heroBonusTable(L) {
   return T('<table class="btab"><thead><tr><th>Бонус</th><th>Герой · ур. ') + L + T('</th><th>Предметы</th><th>Итого</th></tr></thead><tbody>') +
     rows.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + pc(r[1]) + '</td><td>' + (r[2] > 0 ? pc(r[2]) : '—') + '</td><td><b>' + pc(r[1] + r[2]) + '</b></td></tr>'; }).join('') + '</tbody></table>';
 }
-function openHero() { if (G && G.mission && G.mission.goal === 'tut' && !G.lairs.some(function (l) { return l.tut; })) G.mission.tutEq = true; ui.hsel = null; renderHeroWin(); $('hero').hidden = false; }
+function openHero() { if (G && G.mission && ((G.mission.goal === 'tut' && !G.lairs.some(function (l) { return l.tut; })) || (G.mission.tut2 && G.stats.p.bosses > 0))) G.mission.tutEq = true; ui.hsel = null; renderHeroWin(); $('hero').hidden = false; }
 function heroAct(e) {
   var b = e.target.closest('[data-pos],[data-hact]'); if (!b || !G) return;
   var h = G.hero.p;
@@ -4968,7 +5006,7 @@ function hintText() {
 }
 function freeSlotSel(c) { var n = freeSlot(c); return n >= 0 ? '#panel [data-act="slot"][data-n="' + n + '"]' : '.none'; }
 /* ---- tutorial: three chapters, one lair each; steps are hints, the player may do things in any order ---- */
-var TUT_CH = [null, 'Хозяйство', 'Крепость и герой', 'Сильная армия'];
+var TUT_CH = [null, 'Хозяйство', 'Город растёт'], TUT2_CH = [null, 'Крепость и герой', 'Сильная армия', 'Полководец и поход'];
 function tutLairK(k) { for (var i = 0; i < G.lairs.length; i++) if (G.lairs[i].tut === k) return G.lairs[i]; return null; }
 function tutLair(c) {
   for (var k = 1; k <= 3; k++) { var l = tutLairK(k); if (l) return l; }
@@ -4989,7 +5027,7 @@ function tutBuild(k, text) {
     if (c.job && c.job.kind === 'b' && c.job.key === k) return { text: BUILD[k].name + T(' строится. Подождите, время можно ускорить кнопкой 4× вверху.'), hl: [], wait: true };
     if (c.job) return { text: T('Сейчас в городе идёт другая стройка. Дождитесь её конца, потом: ') + T(text), hl: [], wait: true };
     if (ui.sel !== c.cell) return { text: T('Нажмите на свою столицу на карте, чтобы открыть город.'), hl: [tutCell(c.cell)] };
-    return { text: T('Нажмите на пустое место у крепости и выберите «') + BUILD[k].name + '». ' + T(text), hl: [freeSlotSel(c), '[data-act="build"][data-k="' + k + '"]'] };
+    return { text: T('Нажмите на пустое место у крепости и выберите «') + BUILD[k].name + T('». ') + T(text), hl: [freeSlotSel(c), '[data-act="build"][data-k="' + k + '"]'] };
   } };
 }
 function tutCityUp(to, text) {
@@ -5004,10 +5042,10 @@ function tutLairStep(k) {
     var l = tutLairK(k), hr = G.hero.p;
     if (!l) return { text: '', hl: [] };
     if (tutOut()) return { text: T('Армия в пути. Подождите исхода боя, время можно ускорить кнопкой 4×. Добыча придёт, когда армия вернётся домой.'), hl: [], wait: true };
-    var withH = heroReady(G, 'p', c), r = calc(G, { side: 'p', u: c.g, hero: withH }, targetDef(G, l.cell)), pre = T('Логово ') + k + T(' из 3. ');
-    if (k === 3) pre += T('Здесь сидит босс: у его армии есть герой, и настоящая сила выше показанной. Зато за победу герой точно получит предмет. ');
+    var withH = heroReady(G, 'p', c), r = calc(G, { side: 'p', u: c.g, hero: withH }, targetDef(G, l.cell)), pre = T('Логово ') + k + T(' из ') + ((G.mission.tutLairs || []).length || 3) + '. ';
+    if (l.boss) pre += T('Здесь сидит босс: у его армии есть герой, и настоящая сила выше показанной. Зато за победу герой точно получит предмет. ');
     if (!r.win) {
-      var tip = k === 1 ? T('Наберите ещё копейщиков кнопкой «+».') : k === 2 ? T('Наберите ещё воинов и возьмите в поход героя.') : T('Наберите ещё воинов, особенно улучшенных копейщиков и всадников, и возьмите героя.');
+      var tip = k === 1 || hr.st === 'none' ? T('Наберите ещё копейщиков кнопкой «+».') : k === 2 ? T('Наберите ещё воинов и возьмите в поход героя.') : T('Наберите ещё воинов, особенно улучшенных копейщиков и всадников, и возьмите героя.');
       if (hr.st === 'dead') tip += T(' Герой пал: воскресите его в крепости.');
       return { text: pre + T('Сила логова около ') + Math.round(targetDef(G, l.cell).P) + T(', а ваших воинов в городе пока не хватает. ') + tip, hl: ui.sel === c.cell ? ['[data-act="train"][data-u="sp"]'] : [tutCell(c.cell)] };
     }
@@ -5027,6 +5065,36 @@ function tutFoundCell(c) {
   return best;
 }
 function tutCv(c) { return c.g.cv > 0 || c.train.indexOf('cv') >= 0 || G.armies.some(function (a) { return a.side === 'p' && a.u.cv > 0; }); }
+/* the first warlord marches on the capital: the second tutorial mission explains it whatever the current step */
+function tutBossView(c) {
+  var b = bossFor(G, 'p'); if (!b) return null;
+  var D = capDefense(G, c), t = T('К столице идёт полководец ') + b.name + T(', сила ') + Math.round(b.P) + T('. Защита столицы сейчас ') + Math.round(D) + '. ';
+  if (D > b.P) t += T('Этого хватит: оставьте воинов дома, и столица отобьётся сама. Герой в городе получит опыт, а за победу ещё и предмет.');
+  else t += T('Защиты не хватает: верните армию домой и наберите ещё воинов, пока полководец в пути.');
+  return { text: t, hl: D > b.P ? [] : (ui.sel === c.cell ? ['[data-act="train"][data-u="sp"]'] : [tutCell(c.cell)]), wait: D > b.P };
+}
+/* the last step of the second mission: lead the army to the orc capital (or first to the other orc cities that cover it) */
+function tutAttack(c) {
+  var cap = capitalOf(G, 'e'); if (!cap) return { text: '', hl: [] };
+  var tgt = cap, pre = '';
+  if (capitalLock(G, 'e')) {
+    G.cities.forEach(function (x) { if (x.side === 'e' && !x.cap && (tgt === cap || dist(x.cell, c.cell) < dist(tgt.cell, c.cell))) tgt = x; });
+    pre = T('Пока у орков есть другие города, столицу не разрушить. Сначала разрушьте ') + tgt.name + '. ';
+  }
+  if (tutOut()) return { text: T('Армия в пути. Подождите исхода боя, время можно ускорить кнопкой 4×.'), hl: [], wait: true };
+  var hr = G.hero.p, withH = heroReady(G, 'p', c), all = calc(G, { side: 'p', u: c.g, hero: withH }, targetDef(G, tgt.cell));
+  if (!all.win) {
+    var tip = T('Защита ') + tgt.name + T(' около ') + Math.round(all.d) + T(', а сила вашей армии около ') + Math.round(all.a) + T('. Наберите ещё улучшенных копейщиков и всадников, изучайте исследования. Совет: второй город на свободной клетке рядом даёт больше ресурсов и воинов.');
+    if (hr.st === 'dead') tip += T(' Герой пал: воскресите его в крепости.');
+    return { text: pre + tip, hl: ui.sel === c.cell ? ['[data-act="train"][data-u="cv"]'] : [tutCell(c.cell)] };
+  }
+  if (ui.sel !== tgt.cell) return { text: pre + T('Армии хватает. Нажмите на подсвеченный город орков.'), hl: [tutCell(tgt.cell)] };
+  if (ui.mode !== 'raze') return { text: T('Выберите «Разрушить»: «Грабёж» только забирает добычу, а город остаётся.'), hl: ['[data-act="mode"][data-v="raze"]'] };
+  if (withH && !ui.hero) return { text: T('Возьмите героя: нажмите «Герой остаётся дома», чтобы он пошёл с армией.'), hl: ['[data-act="hero"]'] };
+  var r = calc(G, { side: 'p', u: mulU(c.g, ui.frac), hero: withH && ui.hero }, targetDef(G, tgt.cell));
+  if (!r.win && ui.frac < 1) return { text: T('Этой доли войск не хватит. Выберите «Все».'), hl: ['[data-act="frac"][data-v="1"]'] };
+  return { text: pre + T('Прогноз в окне похода показывает «Победа». Отправьте армию кнопкой «В бой · в поход».'), hl: ['[data-act="send"]'] };
+}
 var TUT = [
   /* chapter 1 */
   tutBuild('saw', 'Дерево нужно для всех построек.'),
@@ -5040,6 +5108,11 @@ var TUT = [
   tutLairStep(1),
   /* chapter 2 */
   tutCityUp(2, 'Нажмите «Улучшить»: город 2 уровня даёт больше мест под здания, больше золота и открывает кузницу и конюшню.'),
+  tutLairStep(2)
+];
+[[0, 1], [6, 2]].forEach(function (p) { for (var j = p[0]; j < TUT.length; j++) TUT[j].ch = p[1]; });
+var TUT2 = [
+  /* chapter 1 */
   tutCityUp(3, 'Улучшите город до 3 уровня: только в таком городе можно нанять героя.'),
   { done: function () { var h = G.hero.p; return h.st !== 'none' || !!h.job; }, view: function (c) {
     return tutHall(c, '[data-act="hire"]', T('В блоке «Герой» нажмите «Нанять». Герой ходит в походы с армией, растёт в уровнях и носит предметы.'));
@@ -5048,8 +5121,7 @@ var TUT = [
     var h = G.hero.p;
     return tutHall(c, '[data-act="tech"][data-k="tools"]', (h.job ? T('Пока герой собирается, ') : '') + T('изучите исследование «Инструменты» в блоке «Исследования»: +10% дерева и железа. Исследования действуют на все ваши города, у многих по три уровня.'));
   } },
-  tutLairStep(2),
-  /* chapter 3 */
+  /* chapter 2 */
   tutBuild('forge', 'Кузница улучшает воинов.'),
   { done: function () { return G.up.p.sp > 0 || !!G.fjob.p; }, view: function (c) {
     if (ui.sel !== c.cell) return { text: T('Нажмите на свою столицу на карте.'), hl: [tutCell(c.cell)] };
@@ -5077,37 +5149,37 @@ var TUT = [
     }
     return { text: T('Сил хватает: прогноз в окне похода показывает «Победа». Отправьте отряд.'), hl: ['[data-act="send"]'] };
   } },
-  { done: function () { return G.cities.some(function (x) { return x.side === 'p' && !x.cap; }); }, view: function (c) {
-    var i = tutFoundCell(c);
-    if (i < 0) return { text: T('Рядом нет места под новый город.'), hl: [] };
-    if (ui.sel !== i) return { text: T('Основайте второй город: нажмите на подсвеченную свободную клетку. Город можно ставить не дальше 2 клеток от своего и не вплотную к чужим.'), hl: [tutCell(i)] };
-    return { text: T('Нажмите «Основать город». Новый город растёт до 2 уровня, у него свои здания и войска. Всего можно держать ') + MAX_CITIES + T(' города.'), hl: ['[data-act="found"]'] };
+  /* chapter 3 */
+  { done: function () { return G.stats.p.bosses > 0; }, view: function (c) {
+    return { text: T('Скоро к столице выйдет нейтральный полководец. Пока он не пришёл, наберите ещё воинов и держите их дома: столицу защищают воины, которые в ней стоят.'), hl: ui.sel === c.cell ? ['[data-act="train"][data-u="sp"]'] : [tutCell(c.cell)], wait: true };
   } },
-  tutLairStep(3),
-  { done: function () { return !!G.mission.tutEq; }, view: function (c) {
-    return tutHall(c, '[data-act="heroui"]', T('Босс повержен, герой получил предмет. Откройте «Снаряжение» героя: там видно, что надето и какой бонус даёт.'));
-  } }
+  { done: function () { return !!G.mission.tutEq || G.hero.p.st === 'none'; }, view: function (c) {
+    return tutHall(c, '[data-act="heroui"]', T('Полководец отбит, а герой получил предмет. Откройте «Снаряжение» героя: там видно, что надето и какой бонус даёт.'));
+  } },
+  { done: function () { return false; }, view: tutAttack }
 ];
-[[0, 1], [6, 2], [11, 3]].forEach(function (p) { for (var j = p[0]; j < TUT.length; j++) TUT[j].ch = p[1]; });
+[[0, 1], [3, 2], [8, 3]].forEach(function (p) { for (var j = p[0]; j < TUT2.length; j++) TUT2[j].ch = p[1]; });
+function tutList() { return G.mission && G.mission.tut2 ? { s: TUT2, ch: TUT2_CH } : { s: TUT, ch: TUT_CH }; }
 function tutStep() {
   var cap = capitalOf(G, 'p'), m = G.mission;
   if (!cap || G.over) return null;
-  if (m.tutStep === undefined) m.tutStep = 0;
-  while (m.tutStep < TUT.length - 1 && TUT[m.tutStep].done(cap)) m.tutStep++;
-  var s = m.tutStep, st = TUT[s], ch = st.ch;
-  if ((m.tutCh || 1) < ch) { m.tutCh = ch; toast(T('Глава ') + ch + ': ' + TUT_CH[ch], 'good'); }
+  var L = tutList(), list = L.s;
+  if (m.tutStep === undefined || m.tutStep >= list.length) m.tutStep = Math.min(m.tutStep || 0, list.length - 1);
+  while (m.tutStep < list.length - 1 && list[m.tutStep].done(cap)) m.tutStep++;
+  var s = m.tutStep, st = list[s], ch = st.ch;
+  if ((m.tutCh || 1) < ch) { m.tutCh = ch; toast(T('Глава ') + ch + ': ' + T(L.ch[ch]), 'good'); }
   var gift = tutGift(G, s);
   if (gift) toast(T('Маршал прислал обоз: ') + lootText(gift), 'good');
-  var v = st.view(cap);
-  return { cap: cap, v: v, n: s + 1, ch: ch };
+  var v = (m.tut2 && tutBossView(cap)) || st.view(cap);
+  return { cap: cap, v: v, n: s + 1, ch: ch, len: list.length, chName: T(L.ch[ch]) };
 }
 function renderHint() {
-  var el = $('hint'), t, tut = G && G.mission && G.mission.goal === 'tut' && !G.over && G.mission.tutV === 2 ? tutStep() : null;
+  var el = $('hint'), t, tut = G && G.mission && ((G.mission.goal === 'tut' && G.mission.tutV === 2) || G.mission.tut2) && !G.over ? tutStep() : null;
   document.querySelectorAll('.hl').forEach(function (x) { x.classList.remove('hl'); });
   if (tut) {
     var need = false;
     tut.v.hl.forEach(function (sel) { var f = document.querySelector(sel); if (f) { f.classList.add('hl'); if (f.hasAttribute('data-need')) need = true; } });
-    t = T('Глава ') + tut.ch + ' · ' + TUT_CH[tut.ch] + T(' · шаг ') + tut.n + T(' из ') + TUT.length + '. ' + tut.v.text;
+    t = T('Глава ') + tut.ch + ' · ' + tut.chName + T(' · шаг ') + tut.n + T(' из ') + tut.len + '. ' + tut.v.text;
     if (need) { t += T(' Ресурсов пока не хватает: подождите или обменяйте лишнее на рынке (кнопка «Обмен»).'); var ex = $('exch'); if (ex) ex.classList.add('hl'); }
     if (tut.v.wait || need) { var sp = document.querySelector('[data-speed="4"]'); if (sp) sp.classList.add('hl'); }
     el.classList.add('tut');
@@ -6188,7 +6260,7 @@ function i18nStatic() {
 }
 function newsLabel() { var ns = document.querySelector('#news summary'); if (ns) ns.textContent = T(pref('mz3-seen') !== NEWS_VER ? T('Что нового · есть обновления') : T('Что нового')); }
 /* data tables (names, descriptions, missions…) hold Russian text: their strings are swapped in place, the originals are kept */
-var I18N_TABS = ['RNAME','RACES','TECHS','BUILD','CATS','LAIRS','HOLDS','DIFFS','CAMP_LV','HEROES','EQ_NAME','ITEMS','FX_NAME','BOSS_NAMES','TERR','MISSIONS','CHRON','LOSE','LAIR_BONUS','SNAME','SGEN','UHINT','HDESC','MODE_NAME','TUT_CH','TUT','CHEATS','ACH','SPD_NAME'], I18N_DATA = null;
+var I18N_TABS = ['RNAME','RACES','TECHS','BUILD','CATS','LAIRS','HOLDS','DIFFS','CAMP_LV','HEROES','EQ_NAME','ITEMS','FX_NAME','BOSS_NAMES','TERR','MISSIONS','CHRON','LOSE','LAIR_BONUS','SNAME','SGEN','UHINT','HDESC','MODE_NAME','TUT_CH','TUT2_CH','TUT','CHEATS','ACH','SPD_NAME'], I18N_DATA = null;
 function i18nData() {
   if (!I18N_DATA) {
     I18N_DATA = []; var seen = [];
