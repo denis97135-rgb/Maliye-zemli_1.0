@@ -2800,7 +2800,7 @@ function newGame(pr, er, diff, mode, fr, cit, mis) {
     if (o.noBoss) g.noBoss = true;
     if (o.passive) g.passive = true;
     /* second tutorial mission: the capital starts at level 2 with the first chapter's buildings and some spearmen */
-    if (o.start) { var sc = capitalOf(g, 'p'); sc.lvl = o.start.lvl || 1; Object.keys(o.start.b || {}).forEach(function (k) { sc.b[k] = o.start.b[k]; }); sc.g.sp = o.start.sp || sc.g.sp; sc.pos = {}; ensurePos(sc); }
+    if (o.start) { var sc = capitalOf(g, 'p'); sc.lvl = o.start.lvl || 1; Object.keys(o.start.b || {}).forEach(function (k) { sc.b[k] = o.start.b[k]; }); sc.g.sp = o.start.sp || sc.g.sp; sc.pos = null; ensurePos(sc); }
     if (o.citRate) g.citRate = o.citRate;
     if (o.denP) g.lairs.forEach(function (l) { if (l.type === 'den') l.P = o.denP; });
     /* tutorial: three lairs within 3 cells of the capital, each stronger than the last; all three must fall */
