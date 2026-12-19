@@ -482,6 +482,9 @@ details ul { margin: 8px 0 0; padding-left: 18px; display: flex; flex-direction:
 .overlay { overscroll-behavior: contain; }
 /* menus: blurred world map behind the window */
 .overlay.mbg { isolation: isolate; background: transparent; }
+#chief { z-index: 45; }
+#chief .chron { font-style: italic; }
+.chief-p { opacity: .7; font-size: .9em; }
 .overlay.mbg::before { content: ""; position: fixed; inset: -20px; z-index: -1; background: #0b0e13 url(campaign-map.webp) center / cover; filter: blur(3px) brightness(.62) saturate(.95); }
 .overlay.mbg .sheet:not(.campsheet) { background: color-mix(in srgb, var(--surface) 86%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 #camp .campsheet { background: transparent; }
@@ -597,7 +600,7 @@ body.rbg .stick { background: color-mix(in srgb, var(--bg) 55%, transparent); -w
     <details id="news">
       <summary>Что нового</summary>
       <ul>
-        <li>«Ночь волков»: после первой волны вождь объясняет, что полководцы идут только на столицу, и подсказка помогает поставить второй город для обороны.</li>
+        <li>«Ночь волков»: после первой волны игра встаёт на паузу: вождь объясняет, что полководцы идут только на столицу, а подсказка помогает поставить второй город для обороны.</li>
         <li>Короткое обучение: «Первые шаги» теперь показывают только хозяйство и первые бои, а герой, исследования, кузница, всадники и владения переехали во вторую миссию «Дозор на границе», тоже с подсказками по шагам. Первый полководец там слабее и выходит только после найма героя.</li>
         <li>Английский язык: игра целиком переведена, включая кампанию и обучение. Язык выбирается по телефону, переключатель в настройках.</li>
         <li>Новое обучение: первая миссия кампании теперь из трёх глав. Она показывает хозяйство, улучшение крепости, найм героя, исследования, кузницу и всадников, захват владения, основание второго города и бой с боссом, за которого герой точно получает предмет. Новичкам главное меню советует начать с неё.</li>
@@ -793,6 +796,16 @@ body.rbg .stick { background: color-mix(in srgb, var(--bg) 55%, transparent); -w
   <div class="sheet" style="max-width: 560px">
     <div class="xrow"><h2>Герой</h2><button class="btn sm" id="hero-close" type="button">Закрыть</button></div>
     <div id="hero-body"></div>
+  </div>
+</div>
+
+<div class="overlay" id="chief" hidden>
+  <div class="sheet">
+    <h2>Слово вождя</h2>
+    <p class="chron" id="chief-text"></p>
+    <div class="brbox"><b>Что делать</b><span>Основайте второй город на свободной клетке рядом со столицей. Полководцы его не тронут, а его ресурсы помогут удержать столицу.</span></div>
+    <p class="chief-p">Игра на паузе.</p>
+    <button class="btn primary wide" id="chief-ok" type="button">Понятно</button>
   </div>
 </div>
 
@@ -1818,11 +1831,16 @@ I18N.en = {
   "Кузница улучшает воинов.": "The forge upgrades warriors.",
   "В конюшне набирают всадников, самых сильных воинов.": "The stable trains cavalry, your strongest warriors.",
   "Короткое обучение: «Первые шаги» теперь показывают только хозяйство и первые бои, а герой, исследования, кузница, всадники и владения переехали во вторую миссию «Дозор на границе», тоже с подсказками по шагам. Первый полководец там слабее и выходит только после найма героя.": "A shorter tutorial: “First Steps” now covers only the economy and your first fights, while the hero, research, the forge, cavalry and holdings moved to the second mission, “Border Watch”, also with step-by-step hints. The first warlord there is weaker and sets out only after you hire a hero.",
-  "«Ночь волков»: после первой волны вождь объясняет, что полководцы идут только на столицу, и подсказка помогает поставить второй город для обороны.": "“Night of Wolves”: after the first wave the chieftain explains that warlords go only for the capital, and a hint helps you found a second city to support the defence.",
+  "«Ночь волков»: после первой волны игра встаёт на паузу: вождь объясняет, что полководцы идут только на столицу, а подсказка помогает поставить второй город для обороны.": "“Night of Wolves”: after the first wave the game pauses: the chieftain explains that warlords go only for the capital, and a hint helps you found a second city to support the defence.",
   "Полководцы идут только на столицу, другие города не трогают": "Warlords go only for the capital and leave other cities alone",
   "Раненый Зуб-Гор: «Безымянных тянет кровь вождя. Они идут только на столицу, а наши деревни не тронут. Ставьте второй город: его дерево и железо пойдут на оборону».": "The wounded Zub-Gor: “The nameless are drawn by the chieftain’s blood. They go only for the capital and won’t touch our villages. Build a second city: its wood and iron will go to the defence.”",
   "Основайте второй город: нажмите на подсвеченную свободную клетку. Полководцы его не тронут, а его ресурсы пойдут на оборону столицы.": "Found a second city: tap the highlighted free cell. Warlords won’t touch it, and its resources will go to the capital’s defence.",
   "Полководец в пути: держите воинов в столице. ": "A warlord is on the way: keep your warriors in the capital. ",
+  "Слово вождя": "The chieftain’s word",
+  "Что делать": "What to do",
+  "Понятно": "Got it",
+  "Игра на паузе.": "Game paused.",
+  "Основайте второй город на свободной клетке рядом со столицей. Полководцы его не тронут, а его ресурсы помогут удержать столицу.": "Found a second city on a free cell near your capital. Warlords won’t touch it, and its resources will help you hold the capital.",
   "Город растёт": "The city grows",
   "». ": "”. ",
   "Полководец и поход": "The warlord and the march",
@@ -3440,7 +3458,7 @@ function updateBosses(g, dt) {
     if (hh.st === 'idle' && hh.city === cap.id) addXp(g, b.side, 60);
     grantArt(g, b.side);
     /* «Ночь волков»: after the first beaten wave the chieftain explains that warlords ignore other cities */
-    if (b.side === 'p' && g.mission && g.mission.foundMsg && !g.mission.foundShown) { g.mission.foundShown = 1; ev(g, 'p', T(g.mission.foundMsg)); }
+    if (b.side === 'p' && g.mission && g.mission.foundMsg && !g.mission.foundShown) { g.mission.foundShown = 1; g.mission.foundPop = 1; }
     ev(g, b.side, (b.side === 'p' ? T('Вы отбили полководца ') : T('Противник отбил полководца ')) + b.name + (b.side === 'p' ? '! ' + lootText(loot) : ''));
   });
   g.bosses = g.bosses.filter(function (b) { return !b.dead; });
@@ -5895,6 +5913,8 @@ function frame() {
   if (!G) return;
   var now = Date.now(), dt = Math.min(G.pvp ? 2 : 0.5, (now - ui.last) / 1000);
   ui.last = now;
+  /* «Ночь волков»: the chieftain's word pauses the game until «Понятно» */
+  if (G.mission && G.mission.foundPop && !G.pvp) { G.mission.foundPop = 0; $('chief-text').textContent = T(G.mission.foundMsg); $('chief').hidden = false; }
   if (G.pvp) {
     if (G.spd === undefined) G.spd = 1;
     ui.speed = G.spd;
@@ -5907,7 +5927,7 @@ function frame() {
       try { tick(G, dt * ui.speed, []); } catch (e) {}
       net.inTick = false; G.ev = gev; G.over = gov;
     }
-  } else if (ui.running && !G.over && ui.speed > 0 && ($('market').hidden || G.pvp)) tick(G, dt * ui.speed, G.pvp ? (net.away ? ['e'] : []) : G.passive ? [] : G.sides.filter(function (s) { return s !== 'p'; }));
+  } else if (ui.running && !G.over && ui.speed > 0 && ($('market').hidden || G.pvp) && $('chief').hidden) tick(G, dt * ui.speed, G.pvp ? (net.away ? ['e'] : []) : G.passive ? [] : G.sides.filter(function (s) { return s !== 'p'; }));
   if (net.role) netWatch(now);
   if (G.ev.length) {
     if (net.role === 'host') { net.evq = net.evq.concat(G.ev).slice(-40); }
@@ -6415,6 +6435,7 @@ try { var nd = $('news'); newsLabel(); nd.addEventListener('toggle', function ()
   var m = /[#&]pvp=([\w-]+)/.exec(location.hash || '');
   if (m && !YAN) { netLoad(function () {}, function () {}); net.hostId = m[1]; $('modes').hidden = true; $('obj').hidden = true; $('menu').hidden = true; $('join').hidden = false; }
 })();
+$('chief-ok').addEventListener('click', function () { $('chief').hidden = true; ui.last = Date.now(); });
 setInterval(frame, 100);
 /* Yandex Games SDK: loaded from the platform's own /sdk.js; the language follows the Yandex interface unless chosen in the settings */
 if (YAN) (function () {
